@@ -3,410 +3,571 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Chitas Club 2 — 7,000 Points Edition</title>
+  <title>dovid litvak2 — Chitas Club</title>
   <style>
-    :root {
-      --bg-dark: #0f1021;
-      --card-bg: rgba(17, 19, 38, 0.86);
-      --text: #f8fafc;
-      --muted: #cbd5e1;
-      --border: rgba(255, 255, 255, 0.16);
-    }
-
     * {
       box-sizing: border-box;
+    }
+
+    @keyframes movingRainbow {
+      0%   { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes rainbowGlow {
+      0%   { box-shadow: 0 0 18px #ec4899, 0 0 36px #3b82f6; }
+      33%  { box-shadow: 0 0 18px #ef4444, 0 0 36px #f97316; }
+      66%  { box-shadow: 0 0 18px #eab308, 0 0 36px #22c55e; }
+      100% { box-shadow: 0 0 18px #ec4899, 0 0 36px #3b82f6; }
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      color: var(--text);
-      background: linear-gradient(
-        125deg,
-        #ff3b6b,
-        #ff9f1c,
-        #ffe66d,
-        #2ec4b6,
-        #3a86ff,
-        #8338ec,
-        #ff3b6b
-      );
-      background-size: 400% 400%;
-      animation: rainbowFlow 14s ease infinite;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 24px;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
+      background-size: 200% 100%;
+      animation: movingRainbow 6s linear infinite;
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      padding: 16px;
     }
 
-    @keyframes rainbowFlow {
-      0% { background-position: 0% 50%; }
-      50% { background-position: 100% 50%; }
-      100% { background-position: 0% 50%; }
-    }
-
-    .container {
+    /* Main container: keeps ALL words inside the glowing rainbow card */
+    .app-shell {
       width: 100%;
       max-width: 780px;
-      background: var(--card-bg);
-      backdrop-filter: blur(14px);
-      border: 1px solid var(--border);
-      border-radius: 24px;
-      padding: 36px 28px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+      padding: 28px 24px;
+      border-radius: 26px;
+      background: rgba(12, 14, 22, 0.92);
+      border: 3px solid rgba(255, 255, 255, 0.35);
+      animation: rainbowGlow 4s linear infinite;
+      text-align: center;
     }
 
-    .top-bar {
+    .rainbow-text {
+      background: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
+      background-size: 200% 100%;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: movingRainbow 4s linear infinite;
+    }
+
+    .top-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: rgba(255, 255, 255, 0.14);
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      line-height: 1.08;
+    }
+
+    .subtitle {
+      margin: 0 0 16px;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .stats-row {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 12px;
-      align-items: center;
-      justify-content: space-between;
       margin-bottom: 20px;
     }
 
     .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: 999px;
+      padding: 10px 18px;
+      border-radius: 14px;
+      font-size: 1.15rem;
       font-weight: 800;
-      font-size: 0.95rem;
-      color: #0b1020;
-      background: linear-gradient(90deg, #ffe66d, #ff9f1c, #ff3b6b);
-      box-shadow: 0 8px 24px rgba(255, 159, 28, 0.35);
+      background: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
+      background-size: 200% 100%;
+      animation: movingRainbow 4s linear infinite;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.55);
     }
 
-    .pizza-fund {
-      display: inline-flex;
-      align-items: center;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: #ffe66d;
-      background: rgba(255, 59, 107, 0.2);
-      border: 1px solid rgba(255, 230, 109, 0.45);
-    }
-
-    .tag {
-      font-size: 0.85rem;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    h1 {
-      margin: 0 0 10px;
-      font-size: clamp(2rem, 5vw, 3rem);
-      line-height: 1.1;
-      background: linear-gradient(90deg, #ffffff, #ffe66d, #72efdd, #c77dff);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
-    }
-
-    .banter {
-      margin: 0 0 24px;
-      font-size: 1.1rem;
-      color: #e2e8f0;
-    }
-
-    .banter strong {
-      color: #ffe66d;
-    }
-
-    .donate-box {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 24px;
-    }
-
-    .wallet-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 14px;
-    }
-
-    .wallet-balance {
+    .badge-dark {
+      padding: 10px 18px;
+      border-radius: 14px;
       font-size: 1rem;
       font-weight: 700;
-      color: #72efdd;
-    }
-
-    .btn {
-      cursor: pointer;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 10px 14px;
-      font-weight: 700;
-      font-size: 0.92rem;
-      color: var(--text);
       background: rgba(255, 255, 255, 0.1);
-      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+      border: 1px solid rgba(255, 255, 255, 0.25);
     }
 
-    .btn:hover {
-      transform: translateY(-1px);
-      border-color: #ffe66d;
-      background: rgba(255, 255, 255, 0.18);
-    }
-
-    .btn-primary {
-      color: #0b1020;
-      border-color: transparent;
-      background: linear-gradient(90deg, #ffe66d, #ff9f1c);
-    }
-
-    .preset-row {
+    .nav-tabs {
       display: flex;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 20px;
     }
 
-    .custom-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-    }
-
-    .custom-row input {
-      flex: 1 1 180px;
-      min-width: 140px;
-      padding: 10px 14px;
+    button, .link-btn {
+      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.12);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.98rem;
+      padding: 10px 16px;
       border-radius: 12px;
-      border: 1px solid var(--border);
-      background: rgba(10, 12, 26, 0.75);
-      color: var(--text);
+      text-decoration: none;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    button:hover, .link-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      transform: translateY(-1px);
+    }
+
+    button.active {
+      background: linear-gradient(90deg, #ec4899, #3b82f6, #22c55e);
+      border-color: transparent;
+    }
+
+    .panel {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      border-radius: 18px;
+      padding: 20px;
+      margin-top: 10px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    input[type="email"],
+    input[type="number"] {
+      width: 100%;
+      max-width: 300px;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(0, 0, 0, 0.45);
+      color: #fff;
+      font-size: 1rem;
+      margin: 6px auto;
+      display: block;
+      text-align: center;
+    }
+
+    .msg {
+      margin-top: 12px;
+      font-weight: 700;
+      min-height: 22px;
+      color: #fde047;
+    }
+
+    .msg.error { color: #fca5a5; }
+    .msg.ok { color: #86efac; }
+
+    /* Checklist */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      gap: 10px;
+      margin: 14px 0 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .check-item input {
+      width: 18px;
+      height: 18px;
+      accent-color: #22c55e;
+    }
+
+    /* Mystery 1-50 Grid */
+    .num-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .num-btn {
+      padding: 10px 4px;
+      border-radius: 10px;
       font-size: 0.95rem;
     }
 
-    .donate-status {
-      margin-top: 12px;
-      font-size: 0.92rem;
-      color: #ffe66d;
-      min-height: 1.2em;
-    }
-
-    .links-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 14px;
-      margin-bottom: 24px;
-    }
-
-    .study-card {
+    /* Snake Game */
+    #snakeCanvas {
       display: block;
-      text-decoration: none;
-      color: var(--text);
-      padding: 18px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid var(--border);
-      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
+      margin: 12px auto;
+      background: #090b12;
+      border-radius: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      max-width: 100%;
     }
 
-    .study-card:hover {
-      transform: translateY(-3px);
-      border-color: #ffe66d;
-      background: rgba(255, 255, 255, 0.12);
+    .dpad {
+      display: grid;
+      grid-template-columns: repeat(3, 56px);
+      gap: 6px;
+      justify-content: center;
+      margin-top: 10px;
     }
 
-    .study-card .title {
-      font-weight: 700;
-      font-size: 1.05rem;
-      margin-bottom: 6px;
+    .dpad button {
+      padding: 10px 0;
+      font-size: 1.1rem;
     }
 
-    .study-card .desc {
-      font-size: 0.9rem;
-      color: var(--muted);
-    }
-
-    .footer-note {
+    .links-row {
       display: flex;
       flex-wrap: wrap;
-      justify-content: space-between;
+      justify-content: center;
       gap: 10px;
-      font-size: 0.85rem;
-      color: var(--muted);
-      border-top: 1px solid var(--border);
-      padding-top: 16px;
+      margin-top: 18px;
     }
   </style>
 </head>
 <body>
-  <main class="container">
-    <div class="top-bar">
-      <div class="badge">You have 7,000 points!</div>
-      <div class="pizza-fund" id="pizzaFund">raised 770k dollars for pizza all for me</div>
-      <div class="tag">Better than Shenur Serota's website</div>
-    </div>
+  <main class="app-shell">
+    <div class="top-pill">dovid litvak2</div>
+    <h1 class="rainbow-text">Haha Shenur Serota!</h1>
+    <div class="subtitle">Better than Shenur Serota's website</div>
 
-    <h1>Chitas &amp; Rambam Daily Hub</h1>
-    <p class="banter">
-      <strong>Haha Shenur Serota!</strong> Still keeping up with daily Chitas and Rambam—now with extra moving rainbow energy.
-    </p>
+    <!-- LOGIN SCREEN -->
+    <section id="loginView" class="panel">
+      <h2>Member Login</h2>
+      <p>Enter your email and a <strong>one-time passcode (1–30)</strong>.</p>
+      <input id="loginEmail" type="email" placeholder="you@example.com" />
+      <input id="loginCode" type="number" min="1" max="30" placeholder="Passcode (1–30)" />
+      <button id="loginBtn" type="button" class="active">Enter Site</button>
+      <div id="loginMsg" class="msg"></div>
+    </section>
 
-    <section class="donate-box" aria-label="Infinite money pizza donation">
-      <div class="wallet-row">
-        <div class="wallet-balance" id="walletBalance">Balance: ∞ (Infinite Money ON)</div>
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-          <button type="button" class="btn" id="toggleInfiniteBtn">Toggle Infinite Money</button>
-          <button type="button" class="btn" id="resetFundBtn">Reset Total</button>
+    <!-- MAIN APP -->
+    <section id="appView" class="hidden">
+      <div class="stats-row">
+        <div class="badge" id="pointsDisplay">You have 7,000 points!</div>
+        <div class="badge-dark" id="moneyDisplay">Bank: $0 — at least better than Shneur Seforot's website</div>
+      </div>
+
+      <div class="nav-tabs">
+        <button type="button" class="tab-btn active" data-tab="checklistTab">Daily Chitas</button>
+        <button type="button" class="tab-btn" data-tab="donateTab">Pick 1–50 ($)</button>
+        <button type="button" class="tab-btn" data-tab="gameTab">Chitas Snake</button>
+        <button type="button" id="logoutBtn">Switch User</button>
+      </div>
+
+      <!-- TAB 1: DAILY CHITAS CHECKLIST -->
+      <div id="checklistTab" class="panel">
+        <h2>Did you do Chitas today?</h2>
+        <p>Check what you learned and earn <strong>+100 points</strong> each time!</p>
+        <div class="checklist-grid">
+          <label class="check-item"><input type="checkbox" value="Chumash" /> Chumash</label>
+          <label class="check-item"><input type="checkbox" value="Tehillim" /> Tehillim</label>
+          <label class="check-item"><input type="checkbox" value="Tanya" /> Tanya</label>
+          <label class="check-item"><input type="checkbox" value="Rambam" /> Rambam</label>
+        </div>
+        <button id="claimChitasBtn" type="button" class="active">Yes! Add Points</button>
+        <div id="chitasMsg" class="msg"></div>
+
+        <div class="links-row">
+          <a class="link-btn" href="https://www.chabad.org/dailystudy/torahreading.asp" target="_blank" rel="noopener noreferrer">Chumash</a>
+          <a class="link-btn" href="https://www.chabad.org/dailystudy/tehillim.asp" target="_blank" rel="noopener noreferrer">Tehillim</a>
+          <a class="link-btn" href="https://www.chabad.org/dailystudy/tanya.asp" target="_blank" rel="noopener noreferrer">Tanya</a>
+          <a class="link-btn" href="https://www.chabad.org/dailystudy/rambam.asp" target="_blank" rel="noopener noreferrer">Rambam</a>
         </div>
       </div>
 
-      <div class="preset-row">
-        <button type="button" class="btn" data-donate="18">Donate $18</button>
-        <button type="button" class="btn" data-donate="100">Donate $100</button>
-        <button type="button" class="btn" data-donate="5000">Donate $5,000</button>
-        <button type="button" class="btn" data-donate="770000">Donate $770,000</button>
+      <!-- TAB 2: MYSTERY MONEY (1-50, NO CUSTOM) -->
+      <div id="donateTab" class="panel hidden">
+        <h2>How much money do you want?</h2>
+        <p>Pick a number from <strong>1 to 50</strong> (no custom amount, no infinite money).</p>
+        <div id="numberGrid" class="num-grid"></div>
+        <div id="donateMsg" class="msg"></div>
       </div>
 
-      <form class="custom-row" id="customDonateForm">
-        <input
-          type="number"
-          id="customAmountInput"
-          min="0.01"
-          step="any"
-          placeholder="Custom amount (e.g. 250)"
-          aria-label="Custom donation amount"
-        />
-        <button type="submit" class="btn btn-primary">Donate Custom</button>
-      </form>
-
-      <div class="donate-status" id="donateStatus"></div>
+      <!-- TAB 3: CHITAS SNAKE GAME -->
+      <div id="gameTab" class="panel hidden">
+        <h2>Chitas Snake — Eat the Books!</h2>
+        <p>Collect <strong>Chumash</strong>, <strong>Tehillim</strong>, <strong>Tanya</strong>, and <strong>Rambam</strong> to grow as long as you can!</p>
+        <div class="stats-row">
+          <div class="badge-dark" id="snakeScore">Length: 1 | Books: 0</div>
+          <button id="startSnakeBtn" type="button" class="active">Start / Restart</button>
+        </div>
+        <canvas id="snakeCanvas" width="420" height="420"></canvas>
+        <div class="dpad">
+          <div></div>
+          <button type="button" data-dir="up">↑</button>
+          <div></div>
+          <button type="button" data-dir="left">←</button>
+          <button type="button" data-dir="down">↓</button>
+          <button type="button" data-dir="right">→</button>
+        </div>
+      </div>
     </section>
-
-    <section class="links-grid" aria-label="Daily study links">
-      <a class="study-card" href="https://www.chabad.org/dailystudy/default.asp?tdate=today" target="_blank" rel="noopener noreferrer">
-        <div class="title">Chitas (Chumash, Tehillim, Tanya)</div>
-        <div class="desc">Open today's daily Chitas portions on Chabad.org.</div>
-      </a>
-
-      <a class="study-card" href="https://www.chabad.org/dailystudy/rambam.asp" target="_blank" rel="noopener noreferrer">
-        <div class="title">Daily Rambam</div>
-        <div class="desc">Jump straight into the 3-chapter or 1-chapter Rambam track.</div>
-      </a>
-
-      <a class="study-card" href="https://www.chabad.org/library/article_cdo/aid/3945172/jewish/Daily-Study.htm" target="_blank" rel="noopener noreferrer">
-        <div class="title">Study Overview</div>
-        <div class="desc">Browse schedules, audio options, and study guides.</div>
-      </a>
-    </section>
-
-    <div class="footer-note">
-      <span>Repo: chitasclubpro/chitas-club-2</span>
-      <span>Hosted via GitHub Pages (simulated arcade balance)</span>
-    </div>
   </main>
 
   <script>
-    (function () {
-      const BASE_FUND = 770000;
-      const STORAGE_KEY = "chitas_club_2_extra_donations";
+    // ---------- STORAGE KEYS ----------
+    const USED_CODES_KEY = "chitas_used_passcodes_v1";
+    const ACTIVE_USER_KEY = "chitas_active_user_v1";
+    const POINTS_KEY = "chitas_points_v1";
 
-      let infiniteMoney = true;
-      let finiteBalance = 10000;
-      let extraDonated = Number(localStorage.getItem(STORAGE_KEY) || 0);
-      if (!Number.isFinite(extraDonated) || extraDonated < 0) extraDonated = 0;
+    // Fixed one-time passcodes 1 through 30 mapped to random prize amounts for the 1-50 picker
+    function getUsedCodes() {
+      return JSON.parse(localStorage.getItem(USED_CODES_KEY) || "{}");
+    }
+    function saveUsedCodes(obj) {
+      localStorage.setItem(USED_CODES_KEY, JSON.stringify(obj));
+    }
+    function getPoints() {
+      const saved = parseInt(localStorage.getItem(POINTS_KEY), 10);
+      return Number.isNaN(saved) ? 7000 : saved;
+    }
+    function setPoints(val) {
+      localStorage.setItem(POINTS_KEY, String(val));
+      document.getElementById("pointsDisplay").textContent = `You have ${val.toLocaleString()} points!`;
+    }
 
-      const walletBalanceEl = document.getElementById("walletBalance");
-      const pizzaFundEl = document.getElementById("pizzaFund");
-      const statusEl = document.getElementById("donateStatus");
-      const toggleBtn = document.getElementById("toggleInfiniteBtn");
-      const resetBtn = document.getElementById("resetFundBtn");
-      const customForm = document.getElementById("customDonateForm");
-      const customInput = document.getElementById("customAmountInput");
+    // ---------- LOGIN LOGIC ----------
+    const loginView = document.getElementById("loginView");
+    const appView = document.getElementById("appView");
+    const loginMsg = document.getElementById("loginMsg");
 
-      function formatCompact(num) {
-        if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, "") + "B";
-        if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.00$/, "") + "M";
-        if (num >= 1e3) return Math.round(num / 1e3) + "k";
-        return num.toLocaleString();
+    function showApp() {
+      loginView.classList.add("hidden");
+      appView.classList.remove("hidden");
+      setPoints(getPoints());
+    }
+
+    if (localStorage.getItem(ACTIVE_USER_KEY)) {
+      showApp();
+    }
+
+    document.getElementById("loginBtn").addEventListener("click", () => {
+      const email = document.getElementById("loginEmail").value.trim().toLowerCase();
+      const code = parseInt(document.getElementById("loginCode").value, 10);
+
+      if (!email || !email.includes("@")) {
+        loginMsg.className = "msg error";
+        loginMsg.textContent = "Please enter a valid email address.";
+        return;
+      }
+      if (Number.isNaN(code) || code < 1 || code > 30) {
+        loginMsg.className = "msg error";
+        loginMsg.textContent = "Passcode must be a number from 1 to 30.";
+        return;
       }
 
-      function render() {
-        const totalFund = BASE_FUND + extraDonated;
-        walletBalanceEl.textContent = infiniteMoney
-          ? "Balance: ∞ (Infinite Money ON)"
-          : "Balance: $" + finiteBalance.toLocaleString(undefined, { maximumFractionDigits: 2 });
-
-        pizzaFundEl.textContent =
-          "raised " + formatCompact(totalFund) + " dollars for pizza all for me";
+      const used = getUsedCodes();
+      if (used[code] && used[code] !== email) {
+        loginMsg.className = "msg error";
+        loginMsg.textContent = `Passcode #${code} is already used! Try a different number (1–30).`;
+        return;
       }
 
-      function donate(amount) {
-        if (!Number.isFinite(amount) || amount <= 0) {
-          statusEl.textContent = "Enter a valid number greater than 0.";
-          return;
-        }
-        if (!infiniteMoney && amount > finiteBalance) {
-          statusEl.textContent = "Not enough balance. Turn Infinite Money back on or pick a smaller amount.";
-          return;
-        }
-        if (!infiniteMoney) {
-          finiteBalance -= amount;
-        }
-        extraDonated += amount;
-        localStorage.setItem(STORAGE_KEY, String(extraDonated));
-        statusEl.textContent = "Donated $" + amount.toLocaleString() + " toward the pizza fund!";
-        render();
+      used[code] = email;
+      saveUsedCodes(used);
+      localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({ email, code }));
+      loginMsg.textContent = "";
+      showApp();
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      localStorage.removeItem(ACTIVE_USER_KEY);
+      appView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+    });
+
+    // ---------- TABS ----------
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const target = btn.getAttribute("data-tab");
+        ["checklistTab", "donateTab", "gameTab"].forEach((id) => {
+          document.getElementById(id).classList.toggle("hidden", id !== target);
+        });
+      });
+    });
+
+    // ---------- DAILY CHITAS CHECKLIST ----------
+    document.getElementById("claimChitasBtn").addEventListener("click", () => {
+      const checked = Array.from(document.querySelectorAll("#checklistTab input[type='checkbox']:checked"));
+      const msg = document.getElementById("chitasMsg");
+
+      if (checked.length === 0) {
+        msg.className = "msg error";
+        msg.textContent = "Check at least one: Chumash, Tehillim, Tanya, or Rambam!";
+        return;
       }
 
-      document.querySelectorAll("[data-donate]").forEach((btn) => {
-        btn.addEventListener("click", () => donate(Number(btn.dataset.donate)));
-      });
+      const added = checked.length * 100;
+      const newTotal = getPoints() + added;
+      setPoints(newTotal);
 
-      customForm.addEventListener("submit", (e) => {
-        e.preventDefault();
-        donate(Number(customInput.value));
-        customInput.value = "";
-      });
+      const names = checked.map((c) => c.value).join(", ");
+      checked.forEach((c) => (c.checked = false));
+      msg.className = "msg ok";
+      msg.textContent = `Awesome! +${added} points for ${names}!`;
+    });
 
-      toggleBtn.addEventListener("click", () => {
-        infiniteMoney = !infiniteMoney;
-        statusEl.textContent = infiniteMoney
-          ? "Infinite Money enabled."
-          : "Switched to finite test balance ($10,000).";
-        render();
-      });
+    // ---------- 1-50 MYSTERY MONEY PICKER ----------
+    const numberGrid = document.getElementById("numberGrid");
+    const donateMsg = document.getElementById("donateMsg");
+    const prizePool = [5, 10, 15, 20, 25, 35, 50, 75, 100, 125, 150, 200, 250, 300, 500];
 
-      resetBtn.addEventListener("click", () => {
-        extraDonated = 0;
-        finiteBalance = 10000;
-        localStorage.removeItem(STORAGE_KEY);
-        statusEl.textContent = "Reset back to 770k.";
-        render();
+    for (let i = 1; i <= 50; i++) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "num-btn";
+      b.textContent = i;
+      b.addEventListener("click", () => {
+        const reward = i === 32 ? 200 : prizePool[Math.floor(Math.random() * prizePool.length)];
+        donateMsg.className = "msg ok";
+        donateMsg.textContent = `You picked #${i} and got a mystery amount of $${reward}! (Real bank is still $0 — at least better than Shneur Seforot's website!)`;
       });
+      numberGrid.appendChild(b);
+    }
 
-      render();
-    })();
+    // ---------- CHITAS SNAKE GAME ----------
+    const canvas = document.getElementById("snakeCanvas");
+    const ctx = canvas.getContext("2d");
+    const gridSize = 20;
+    const tileCount = canvas.width / gridSize;
+    const books = [
+      { label: "CH", name: "Chumash", color: "#3b82f6" },
+      { label: "TH", name: "Tehillim", color: "#22c55e" },
+      { label: "TN", name: "Tanya", color: "#ec4899" },
+      { label: "RB", name: "Rambam", color: "#f97316" }
+    ];
+
+    let snake = [{ x: 10, y: 10 }];
+    let dir = { x: 1, y: 0 };
+    let nextDir = { x: 1, y: 0 };
+    let food = { x: 15, y: 10, book: books[0] };
+    let booksEaten = 0;
+    let gameTimer = null;
+
+    function spawnFood() {
+      let fx, fy;
+      do {
+        fx = Math.floor(Math.random() * tileCount);
+        fy = Math.floor(Math.random() * tileCount);
+      } while (snake.some((s) => s.x === fx && s.y === fy));
+      food = { x: fx, y: fy, book: books[Math.floor(Math.random() * books.length)] };
+    }
+
+    function drawGame() {
+      ctx.fillStyle = "#090b12";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+      // Draw book food
+      ctx.fillStyle = food.book.color;
+      ctx.fillRect(food.x * gridSize + 1, food.y * gridSize + 1, gridSize - 2, gridSize - 2);
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 9px sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(food.book.label, food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2);
+
+      // Draw snake made of Chitas books
+      snake.forEach((seg, idx) => {
+        const book = books[idx % books.length];
+        ctx.fillStyle = idx === 0 ? "#fde047" : book.color;
+        ctx.fillRect(seg.x * gridSize + 1, seg.y * gridSize + 1, gridSize - 2, gridSize - 2);
+        ctx.fillStyle = "#090b12";
+        ctx.font = "bold 9px sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(idx === 0 ? "★" : book.label, seg.x * gridSize + gridSize / 2, seg.y * gridSize + gridSize / 2);
+      });
+    }
+
+    function stepGame() {
+      dir = nextDir;
+      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
+
+      // Wrap around walls for smoother play
+      if (head.x < 0) head.x = tileCount - 1;
+      if (head.x >= tileCount) head.x = 0;
+      if (head.y < 0) head.y = tileCount - 1;
+      if (head.y >= tileCount) head.y = 0;
+
+      // Self collision check
+      if (snake.some((s) => s.x === head.x && s.y === head.y)) {
+        clearInterval(gameTimer);
+        gameTimer = null;
+        alert(`Game over! You collected ${booksEaten} books and reached length ${snake.length}.`);
+        return;
+      }
+
+      snake.unshift(head);
+
+      if (head.x === food.x && head.y === food.y) {
+        booksEaten++;
+        spawnFood();
+      } else {
+        snake.pop();
+      }
+
+      document.getElementById("snakeScore").textContent = `Length: ${snake.length} | Books: ${booksEaten}`;
+      drawGame();
+    }
+
+    function startGame() {
+      snake = [{ x: 10, y: 10 }];
+      dir = { x: 1, y: 0 };
+      nextDir = { x: 1, y: 0 };
+      booksEaten = 0;
+      spawnFood();
+      document.getElementById("snakeScore").textContent = `Length: 1 | Books: 0`;
+      if (gameTimer) clearInterval(gameTimer);
+      drawGame();
+      gameTimer = setInterval(stepGame, 130);
+    }
+
+    document.getElementById("startSnakeBtn").addEventListener("click", startGame);
+
+    function setDirection(name) {
+      if (name === "up" && dir.y === 0) nextDir = { x: 0, y: -1 };
+      if (name === "down" && dir.y === 0) nextDir = { x: 0, y: 1 };
+      if (name === "left" && dir.x === 0) nextDir = { x: -1, y: 0 };
+      if (name === "right" && dir.x === 0) nextDir = { x: 1, y: 0 };
+    }
+
+    document.querySelectorAll(".dpad button").forEach((btn) => {
+      btn.addEventListener("click", () => setDirection(btn.getAttribute("data-dir")));
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") setDirection("up");
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") setDirection("down");
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") setDirection("left");
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") setDirection("right");
+    });
+
+    drawGame();
   </script>
 </body>
 </html>
-<section class="donate-box" aria-label="Infinite money pizza donation">
-      <div id="walletBalance" style="font-weight:700;color:#72efdd;margin-bottom:10px;">Balance: ∞ (Infinite Money ON)</div>
-      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
-        <button type="button" data-donate="18">Donate $18</button>
-        <button type="button" data-donate="100">Donate $100</button>
-        <button type="button" data-donate="5000">Donate $5,000</button>
-        <button type="button" data-donate="770000">Donate $770,000</button>
-      </div>
-      <form id="customDonateForm" style="display:flex;gap:8px;flex-wrap:wrap;">
-        <input id="customAmountInput" type="number" min="0.01" step="any" placeholder="Custom amount (e.g. 250)" style="padding:8px 12px;border-radius:8px;" />
-        <button type="submit">Donate Custom</button>
-      </form>
-      <div id="donateStatus" style="margin-top:8px;color:#ffe66d;"></div>
-    </section>
