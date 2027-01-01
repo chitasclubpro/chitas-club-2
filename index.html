@@ -396,3 +396,17 @@
   </script>
 </body>
 </html>
+<section class="donate-box" aria-label="Infinite money pizza donation">
+      <div id="walletBalance" style="font-weight:700;color:#72efdd;margin-bottom:10px;">Balance: ∞ (Infinite Money ON)</div>
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+        <button type="button" data-donate="18">Donate $18</button>
+        <button type="button" data-donate="100">Donate $100</button>
+        <button type="button" data-donate="5000">Donate $5,000</button>
+        <button type="button" data-donate="770000">Donate $770,000</button>
+      </div>
+      <form id="customDonateForm" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <input id="customAmountInput" type="number" min="0.01" step="any" placeholder="Custom amount (e.g. 250)" style="padding:8px 12px;border-radius:8px;" />
+        <button type="submit">Donate Custom</button>
+      </form>
+      <div id="donateStatus" style="margin-top:8px;color:#ffe66d;"></div>
+    </section>
