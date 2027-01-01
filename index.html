@@ -5,9 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>dovid litvak2 — Chitas Club</title>
   <style>
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; }
 
     @keyframes movingRainbow {
       0%   { background-position: 0% 50%; }
@@ -21,24 +19,29 @@
       100% { box-shadow: 0 0 18px #ec4899, 0 0 36px #3b82f6; }
     }
 
+    :root {
+      --bg-theme: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
+      --bg-size: 200% 100%;
+      --bg-anim: movingRainbow 6s linear infinite;
+    }
+
     body {
       margin: 0;
       min-height: 100vh;
       font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      background: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
-      background-size: 200% 100%;
-      animation: movingRainbow 6s linear infinite;
+      background: var(--bg-theme);
+      background-size: var(--bg-size);
+      animation: var(--bg-anim);
       color: #ffffff;
       display: grid;
       place-items: center;
-      padding: 16px;
+      padding: 14px;
     }
 
-    /* Main container: keeps ALL words inside the glowing rainbow card */
     .app-shell {
       width: 100%;
-      max-width: 780px;
-      padding: 28px 24px;
+      max-width: 980px;
+      padding: 24px 20px;
       border-radius: 26px;
       background: rgba(12, 14, 22, 0.92);
       border: 3px solid rgba(255, 255, 255, 0.35);
@@ -62,18 +65,18 @@
       font-weight: 700;
       font-size: 0.9rem;
       background: rgba(255, 255, 255, 0.14);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     h1 {
-      margin: 0 0 6px;
-      font-size: clamp(2rem, 5.5vw, 3.4rem);
+      margin: 0 0 4px;
+      font-size: clamp(1.9rem, 5vw, 3.2rem);
       line-height: 1.08;
     }
 
     .subtitle {
-      margin: 0 0 16px;
-      font-size: 1.15rem;
+      margin: 0 0 14px;
+      font-size: 1.1rem;
       font-weight: 700;
       color: #f8fafc;
     }
@@ -82,14 +85,14 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 12px;
-      margin-bottom: 20px;
+      gap: 10px;
+      margin-bottom: 16px;
     }
 
     .badge {
       padding: 10px 18px;
       border-radius: 14px;
-      font-size: 1.15rem;
+      font-size: 1.1rem;
       font-weight: 800;
       background: linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899);
       background-size: 200% 100%;
@@ -98,9 +101,9 @@
     }
 
     .badge-dark {
-      padding: 10px 18px;
+      padding: 10px 16px;
       border-radius: 14px;
-      font-size: 1rem;
+      font-size: 0.96rem;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.25);
@@ -110,8 +113,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
-      gap: 10px;
-      margin-bottom: 20px;
+      gap: 8px;
+      margin-bottom: 16px;
     }
 
     button, .link-btn {
@@ -120,8 +123,8 @@
       background: rgba(255, 255, 255, 0.12);
       color: #ffffff;
       font-weight: 700;
-      font-size: 0.98rem;
-      padding: 10px 16px;
+      font-size: 0.95rem;
+      padding: 10px 15px;
       border-radius: 12px;
       text-decoration: none;
       transition: transform 0.12s ease, background 0.15s ease;
@@ -141,13 +144,11 @@
       background: rgba(255, 255, 255, 0.06);
       border: 1px solid rgba(255, 255, 255, 0.18);
       border-radius: 18px;
-      padding: 20px;
-      margin-top: 10px;
+      padding: 18px;
+      margin-top: 8px;
     }
 
-    .hidden {
-      display: none !important;
-    }
+    .hidden { display: none !important; }
 
     input[type="email"],
     input[type="number"] {
@@ -165,21 +166,37 @@
     }
 
     .msg {
-      margin-top: 12px;
+      margin-top: 10px;
       font-weight: 700;
       min-height: 22px;
       color: #fde047;
     }
-
     .msg.error { color: #fca5a5; }
     .msg.ok { color: #86efac; }
+
+    /* 20 Colors Grid */
+    .color-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(135px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .color-btn {
+      padding: 12px 10px;
+      border-radius: 12px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.75);
+      font-weight: 800;
+    }
 
     /* Checklist */
     .checklist-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
       gap: 10px;
-      margin: 14px 0 18px;
+      margin: 12px 0 16px;
     }
 
     .check-item {
@@ -201,49 +218,69 @@
       accent-color: #22c55e;
     }
 
-    /* Mystery 1-50 Grid */
+    /* Donate */
+    .donate-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 8px;
+      margin: 12px 0 16px;
+    }
+
     .num-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(46px, 1fr));
-      gap: 8px;
-      margin: 16px 0;
+      gap: 7px;
+      margin: 12px 0;
     }
 
-    .num-btn {
-      padding: 10px 4px;
-      border-radius: 10px;
-      font-size: 0.95rem;
+    /* Fullscreen-capable Snake */
+    .game-wrap {
+      width: 100%;
+      background: #090b12;
+      border-radius: 16px;
+      border: 2px solid rgba(255, 255, 255, 0.35);
+      padding: 10px;
     }
 
-    /* Snake Game */
+    .game-wrap:fullscreen {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      border-radius: 0;
+      padding: 16px;
+    }
+
     #snakeCanvas {
       display: block;
-      margin: 12px auto;
-      background: #090b12;
-      border-radius: 14px;
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      max-width: 100%;
+      width: 100%;
+      max-width: 880px;
+      height: min(68vh, 560px);
+      background: #07090f;
+      border-radius: 12px;
+    }
+
+    .game-wrap:fullscreen #snakeCanvas {
+      height: 78vh;
+      max-width: 96vw;
     }
 
     .dpad {
       display: grid;
-      grid-template-columns: repeat(3, 56px);
+      grid-template-columns: repeat(3, 60px);
       gap: 6px;
       justify-content: center;
       margin-top: 10px;
     }
-
-    .dpad button {
-      padding: 10px 0;
-      font-size: 1.1rem;
-    }
+    .dpad button { padding: 10px 0; font-size: 1.15rem; }
 
     .links-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: center;
       gap: 10px;
-      margin-top: 18px;
+      margin-top: 16px;
     }
   </style>
 </head>
@@ -268,26 +305,28 @@
       <div class="stats-row">
         <div class="badge" id="pointsDisplay">You have 7,000 points!</div>
         <div class="badge-dark" id="moneyDisplay">Bank: $0 — at least better than Shneur Seforot's website</div>
+        <div class="badge-dark" id="donatedDisplay">Total Donated (Play): $0</div>
       </div>
 
       <div class="nav-tabs">
-        <button type="button" class="tab-btn active" data-tab="checklistTab">Daily Chitas</button>
-        <button type="button" class="tab-btn" data-tab="donateTab">Pick 1–50 ($)</button>
-        <button type="button" class="tab-btn" data-tab="gameTab">Chitas Snake</button>
+        <button type="button" class="tab-btn active" data-tab="checklistTab">Daily Chitas (8.7 pts)</button>
+        <button type="button" class="tab-btn" data-tab="donateTab">Donate &amp; 1–50</button>
+        <button type="button" class="tab-btn" data-tab="gameTab">Big Tanya Snake</button>
+        <button type="button" class="tab-btn" data-tab="colorsTab">20 Colors</button>
         <button type="button" id="logoutBtn">Switch User</button>
       </div>
 
-      <!-- TAB 1: DAILY CHITAS CHECKLIST -->
+      <!-- TAB 1: DAILY CHITAS (8.7 POINTS + GATE QUESTION) -->
       <div id="checklistTab" class="panel">
         <h2>Did you do Chitas today?</h2>
-        <p>Check what you learned and earn <strong>+100 points</strong> each time!</p>
+        <p>Each item = <strong>8.7 points</strong>. Before marking off, answer: <strong>Is it better than Schnayer Serota's website?</strong></p>
         <div class="checklist-grid">
           <label class="check-item"><input type="checkbox" value="Chumash" /> Chumash</label>
           <label class="check-item"><input type="checkbox" value="Tehillim" /> Tehillim</label>
           <label class="check-item"><input type="checkbox" value="Tanya" /> Tanya</label>
           <label class="check-item"><input type="checkbox" value="Rambam" /> Rambam</label>
         </div>
-        <button id="claimChitasBtn" type="button" class="active">Yes! Add Points</button>
+        <button id="claimChitasBtn" type="button" class="active">Mark Off &amp; Claim 8.7 pts each</button>
         <div id="chitasMsg" class="msg"></div>
 
         <div class="links-row">
@@ -298,58 +337,83 @@
         </div>
       </div>
 
-      <!-- TAB 2: MYSTERY MONEY (1-50, NO CUSTOM) -->
+      <!-- TAB 2: DONATE (MULTIPLE TIMES) + 1-50 MYSTERY -->
       <div id="donateTab" class="panel hidden">
-        <h2>How much money do you want?</h2>
-        <p>Pick a number from <strong>1 to 50</strong> (no custom amount, no infinite money).</p>
+        <h2>Donate Money (As Many Times As You Want)</h2>
+        <p>No custom box, no infinite money — bank stays <strong>$0</strong> (at least better than Shneur Seforot's website).</p>
+        <div class="donate-actions">
+          <button type="button" class="donate-preset" data-amt="1">Donate $1</button>
+          <button type="button" class="donate-preset" data-amt="5">Donate $5</button>
+          <button type="button" class="donate-preset" data-amt="10">Donate $10</button>
+          <button type="button" class="donate-preset" data-amt="25">Donate $25</button>
+          <button type="button" class="donate-preset" data-amt="50">Donate $50</button>
+        </div>
+        <h3>How much money do you want? (Pick 1–50)</h3>
         <div id="numberGrid" class="num-grid"></div>
         <div id="donateMsg" class="msg"></div>
       </div>
 
-      <!-- TAB 3: CHITAS SNAKE GAME -->
+      <!-- TAB 3: BIG TANYA SNAKE GAME -->
       <div id="gameTab" class="panel hidden">
-        <h2>Chitas Snake — Eat the Books!</h2>
-        <p>Collect <strong>Chumash</strong>, <strong>Tehillim</strong>, <strong>Tanya</strong>, and <strong>Rambam</strong> to grow as long as you can!</p>
+        <h2>Tanya Snake — Eat the Books!</h2>
+        <p>Smooth full-screen-ready game featuring <strong>Tanya</strong> book artwork, <strong>Chumash</strong>, <strong>Tehillim</strong>, and <strong>Rambam</strong>.</p>
         <div class="stats-row">
           <div class="badge-dark" id="snakeScore">Length: 1 | Books: 0</div>
           <button id="startSnakeBtn" type="button" class="active">Start / Restart</button>
+          <button id="fullscreenSnakeBtn" type="button">Full Screen</button>
         </div>
-        <canvas id="snakeCanvas" width="420" height="420"></canvas>
-        <div class="dpad">
-          <div></div>
-          <button type="button" data-dir="up">↑</button>
-          <div></div>
-          <button type="button" data-dir="left">←</button>
-          <button type="button" data-dir="down">↓</button>
-          <button type="button" data-dir="right">→</button>
+        <div id="gameWrap" class="game-wrap">
+          <canvas id="snakeCanvas" width="880" height="540"></canvas>
+          <div class="dpad">
+            <div></div>
+            <button type="button" data-dir="up">↑</button>
+            <div></div>
+            <button type="button" data-dir="left">←</button>
+            <button type="button" data-dir="down">↓</button>
+            <button type="button" data-dir="right">→</button>
+          </div>
         </div>
+      </div>
+
+      <!-- TAB 4: 20 BACKGROUND COLORS -->
+      <div id="colorsTab" class="panel hidden">
+        <h2>Choose From 20 Colors</h2>
+        <p>Every color asks: <strong>"Is it better than Schnayer Serota's website?"</strong> Say <strong>Yes</strong> to apply it.</p>
+        <div id="colorGrid" class="color-grid"></div>
+        <div id="colorMsg" class="msg"></div>
       </div>
     </section>
   </main>
 
   <script>
-    // ---------- STORAGE KEYS ----------
-    const USED_CODES_KEY = "chitas_used_passcodes_v1";
-    const ACTIVE_USER_KEY = "chitas_active_user_v1";
-    const POINTS_KEY = "chitas_points_v1";
+    const USED_CODES_KEY = "chitas_used_passcodes_v2";
+    const ACTIVE_USER_KEY = "chitas_active_user_v2";
+    const POINTS_KEY = "chitas_points_v2";
+    const DONATED_KEY = "chitas_donated_v2";
 
-    // Fixed one-time passcodes 1 through 30 mapped to random prize amounts for the 1-50 picker
-    function getUsedCodes() {
-      return JSON.parse(localStorage.getItem(USED_CODES_KEY) || "{}");
-    }
-    function saveUsedCodes(obj) {
-      localStorage.setItem(USED_CODES_KEY, JSON.stringify(obj));
-    }
+    function getUsedCodes() { return JSON.parse(localStorage.getItem(USED_CODES_KEY) || "{}"); }
+    function saveUsedCodes(obj) { localStorage.setItem(USED_CODES_KEY, JSON.stringify(obj)); }
+
     function getPoints() {
-      const saved = parseInt(localStorage.getItem(POINTS_KEY), 10);
-      return Number.isNaN(saved) ? 7000 : saved;
+      const n = parseFloat(localStorage.getItem(POINTS_KEY));
+      return Number.isNaN(n) ? 7000 : n;
     }
     function setPoints(val) {
-      localStorage.setItem(POINTS_KEY, String(val));
-      document.getElementById("pointsDisplay").textContent = `You have ${val.toLocaleString()} points!`;
+      const rounded = Math.round(val * 10) / 10;
+      localStorage.setItem(POINTS_KEY, String(rounded));
+      document.getElementById("pointsDisplay").textContent = `You have ${rounded.toLocaleString(undefined, { maximumFractionDigits: 1 })} points!`;
     }
 
-    // ---------- LOGIN LOGIC ----------
+    function getDonated() {
+      const n = parseInt(localStorage.getItem(DONATED_KEY), 10);
+      return Number.isNaN(n) ? 0 : n;
+    }
+    function setDonated(val) {
+      localStorage.setItem(DONATED_KEY, String(val));
+      document.getElementById("donatedDisplay").textContent = `Total Donated (Play): $${val.toLocaleString()}`;
+    }
+
+    // Login (one-time passcodes 1-30 per browser)
     const loginView = document.getElementById("loginView");
     const appView = document.getElementById("appView");
     const loginMsg = document.getElementById("loginMsg");
@@ -358,34 +422,32 @@
       loginView.classList.add("hidden");
       appView.classList.remove("hidden");
       setPoints(getPoints());
+      setDonated(getDonated());
+      resizeSnakeCanvas();
+      drawSnake();
     }
 
-    if (localStorage.getItem(ACTIVE_USER_KEY)) {
-      showApp();
-    }
+    if (localStorage.getItem(ACTIVE_USER_KEY)) showApp();
 
     document.getElementById("loginBtn").addEventListener("click", () => {
       const email = document.getElementById("loginEmail").value.trim().toLowerCase();
       const code = parseInt(document.getElementById("loginCode").value, 10);
-
       if (!email || !email.includes("@")) {
         loginMsg.className = "msg error";
-        loginMsg.textContent = "Please enter a valid email address.";
+        loginMsg.textContent = "Enter a valid email address.";
         return;
       }
       if (Number.isNaN(code) || code < 1 || code > 30) {
         loginMsg.className = "msg error";
-        loginMsg.textContent = "Passcode must be a number from 1 to 30.";
+        loginMsg.textContent = "Passcode must be from 1 to 30.";
         return;
       }
-
       const used = getUsedCodes();
       if (used[code] && used[code] !== email) {
         loginMsg.className = "msg error";
-        loginMsg.textContent = `Passcode #${code} is already used! Try a different number (1–30).`;
+        loginMsg.textContent = `Passcode #${code} is already used! Try another (1–30).`;
         return;
       }
-
       used[code] = email;
       saveUsedCodes(used);
       localStorage.setItem(ACTIVE_USER_KEY, JSON.stringify({ email, code }));
@@ -399,175 +461,324 @@
       loginView.classList.remove("hidden");
     });
 
-    // ---------- TABS ----------
+    // Tabs
     document.querySelectorAll(".tab-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         const target = btn.getAttribute("data-tab");
-        ["checklistTab", "donateTab", "gameTab"].forEach((id) => {
+        ["checklistTab", "donateTab", "gameTab", "colorsTab"].forEach((id) => {
           document.getElementById(id).classList.toggle("hidden", id !== target);
         });
+        if (target === "gameTab") {
+          resizeSnakeCanvas();
+          drawSnake();
+        }
       });
     });
 
-    // ---------- DAILY CHITAS CHECKLIST ----------
+    // Gate helper
+    function askBetterThanSchnayer() {
+      const ans = prompt('Is it better than Schnayer Serota\'s website? Type "yes" or "no".');
+      return ans && ans.trim().toLowerCase() === "yes";
+    }
+
+    // Checklist (+8.7 pts each)
     document.getElementById("claimChitasBtn").addEventListener("click", () => {
       const checked = Array.from(document.querySelectorAll("#checklistTab input[type='checkbox']:checked"));
       const msg = document.getElementById("chitasMsg");
-
       if (checked.length === 0) {
         msg.className = "msg error";
-        msg.textContent = "Check at least one: Chumash, Tehillim, Tanya, or Rambam!";
+        msg.textContent = "Check at least one book first.";
         return;
       }
-
-      const added = checked.length * 100;
-      const newTotal = getPoints() + added;
-      setPoints(newTotal);
-
+      if (!askBetterThanSchnayer()) {
+        msg.className = "msg error";
+        msg.textContent = 'You must say "yes" to "Is it better than Schnayer Serota\'s website?" to claim points.';
+        return;
+      }
+      const added = Math.round(checked.length * 8.7 * 10) / 10;
+      setPoints(getPoints() + added);
       const names = checked.map((c) => c.value).join(", ");
       checked.forEach((c) => (c.checked = false));
       msg.className = "msg ok";
-      msg.textContent = `Awesome! +${added} points for ${names}!`;
+      msg.textContent = `Added +${added} points for ${names}!`;
     });
 
-    // ---------- 1-50 MYSTERY MONEY PICKER ----------
-    const numberGrid = document.getElementById("numberGrid");
+    // Donate (repeatable) + 1-50 mystery
     const donateMsg = document.getElementById("donateMsg");
-    const prizePool = [5, 10, 15, 20, 25, 35, 50, 75, 100, 125, 150, 200, 250, 300, 500];
+    document.querySelectorAll(".donate-preset").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const amt = parseInt(btn.getAttribute("data-amt"), 10);
+        const total = getDonated() + amt;
+        setDonated(total);
+        donateMsg.className = "msg ok";
+        donateMsg.textContent = `Donated $${amt} (play total: $${total})! Bank stays $0 — at least better than Shneur Seforot's website.`;
+      });
+    });
 
+    const numberGrid = document.getElementById("numberGrid");
+    const prizePool = [5, 10, 20, 35, 50, 75, 100, 150, 200, 250, 400];
     for (let i = 1; i <= 50; i++) {
       const b = document.createElement("button");
       b.type = "button";
-      b.className = "num-btn";
       b.textContent = i;
       b.addEventListener("click", () => {
         const reward = i === 32 ? 200 : prizePool[Math.floor(Math.random() * prizePool.length)];
+        const total = getDonated() + reward;
+        setDonated(total);
         donateMsg.className = "msg ok";
-        donateMsg.textContent = `You picked #${i} and got a mystery amount of $${reward}! (Real bank is still $0 — at least better than Shneur Seforot's website!)`;
+        donateMsg.textContent = `Number ${i} gave a mystery $${reward} (play total: $${total})! Bank is still $0.`;
       });
       numberGrid.appendChild(b);
     }
 
-    // ---------- CHITAS SNAKE GAME ----------
-    const canvas = document.getElementById("snakeCanvas");
-    const ctx = canvas.getContext("2d");
-    const gridSize = 20;
-    const tileCount = canvas.width / gridSize;
-    const books = [
-      { label: "CH", name: "Chumash", color: "#3b82f6" },
-      { label: "TH", name: "Tehillim", color: "#22c55e" },
-      { label: "TN", name: "Tanya", color: "#ec4899" },
-      { label: "RB", name: "Rambam", color: "#f97316" }
+    // 20 Colors
+    const themes = [
+      { name: "Rainbow", css: "linear-gradient(90deg, #ec4899, #3b82f6, #ef4444, #f97316, #eab308, #22c55e, #ec4899)", anim: "movingRainbow 6s linear infinite" },
+      { name: "Pink", css: "linear-gradient(135deg, #ff4da6, #ff99cc)", anim: "none" },
+      { name: "Yellow", css: "linear-gradient(135deg, #facc15, #fef08a)", anim: "none" },
+      { name: "Blue", css: "linear-gradient(135deg, #1d4ed8, #38bdf8)", anim: "none" },
+      { name: "Green", css: "linear-gradient(135deg, #15803d, #4ade80)", anim: "none" },
+      { name: "Purple", css: "linear-gradient(135deg, #6b21a8, #c084fc)", anim: "none" },
+      { name: "Galaxy", css: "radial-gradient(circle at 20% 30%, #7c3aed, transparent 45%), radial-gradient(circle at 80% 70%, #06b6d4, transparent 45%), linear-gradient(135deg, #090d16, #1e1b4b)", anim: "none" },
+      { name: "Neon Cyan", css: "linear-gradient(135deg, #0891b2, #22d3ee)", anim: "none" },
+      { name: "Sunset", css: "linear-gradient(135deg, #ea580c, #f43f5e)", anim: "none" },
+      { name: "Lava", css: "linear-gradient(135deg, #7f1d1d, #ef4444, #f59e0b)", anim: "none" },
+      { name: "Mint", css: "linear-gradient(135deg, #0f766e, #5eead4)", anim: "none" },
+      { name: "Gold", css: "linear-gradient(135deg, #a16207, #fde047)", anim: "none" },
+      { name: "Berry", css: "linear-gradient(135deg, #831843, #f472b6)", anim: "none" },
+      { name: "Ocean", css: "linear-gradient(135deg, #0c4a6e, #0284c7)", anim: "none" },
+      { name: "Forest", css: "linear-gradient(135deg, #14532d, #16a34a)", anim: "none" },
+      { name: "Orchid", css: "linear-gradient(135deg, #701a75, #e879f9)", anim: "none" },
+      { name: "Coral", css: "linear-gradient(135deg, #be123c, #fb7185)", anim: "none" },
+      { name: "Midnight", css: "linear-gradient(135deg, #020617, #334155)", anim: "none" },
+      { name: "Cyber", css: "linear-gradient(135deg, #0f172a, #10b981, #6366f1)", anim: "none" },
+      { name: "Prism", css: "linear-gradient(90deg, #f43f5e, #a855f7, #06b6d4, #22c55e, #f43f5e)", anim: "movingRainbow 8s linear infinite" }
     ];
 
-    let snake = [{ x: 10, y: 10 }];
+    const colorGrid = document.getElementById("colorGrid");
+    const colorMsg = document.getElementById("colorMsg");
+    themes.forEach((t) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "color-btn";
+      btn.textContent = t.name;
+      btn.style.background = t.css;
+      btn.addEventListener("click", () => {
+        if (!askBetterThanSchnayer()) {
+          colorMsg.className = "msg error";
+          colorMsg.textContent = `Denied ${t.name}! You must say "yes" to "Is it better than Schnayer Serota's website?"`;
+          return;
+        }
+        document.documentElement.style.setProperty("--bg-theme", t.css);
+        document.documentElement.style.setProperty("--bg-anim", t.anim);
+        colorMsg.className = "msg ok";
+        colorMsg.textContent = `Unlocked and applied ${t.name}!`;
+      });
+      colorGrid.appendChild(btn);
+    });
+
+    // Tanya book artwork embedded as SVG data URI for canvas
+    const tanyaImg = new Image();
+    tanyaImg.src = "data:image/svg+xml;utf8," + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64">
+        <rect x="6" y="4" width="52" height="56" rx="6" fill="#1e3a8a" stroke="#fde047" stroke-width="3"/>
+        <rect x="12" y="4" width="6" height="56" fill="#0f172a"/>
+        <text x="36" y="30" fill="#fde047" font-family="Arial, sans-serif" font-size="11" font-weight="bold" text-anchor="middle">TANYA</text>
+        <line x1="22" y1="38" x2="50" y2="38" stroke="#e2e8f0" stroke-width="2.5"/>
+        <line x1="22" y1="46" x2="46" y2="46" stroke="#94a3b8" stroke-width="2"/>
+      </svg>
+    `);
+
+    // Smooth fixed-timestep Tanya Snake
+    const canvas = document.getElementById("snakeCanvas");
+    const ctx = canvas.getContext("2d");
+    const cellSize = 32;
+    let cols = Math.floor(canvas.width / cellSize);
+    let rows = Math.floor(canvas.height / cellSize);
+
+    function resizeSnakeCanvas() {
+      const rect = canvas.getBoundingClientRect();
+      if (rect.width > 100 && rect.height > 100) {
+        canvas.width = Math.floor(rect.width);
+        canvas.height = Math.floor(rect.height);
+        cols = Math.max(12, Math.floor(canvas.width / cellSize));
+        rows = Math.max(10, Math.floor(canvas.height / cellSize));
+      }
+    }
+
+    const books = [
+      { code: "TANYA", color: "#2563eb", isTanya: true },
+      { code: "CHUM",  color: "#16a34a", isTanya: false },
+      { code: "TEH",   color: "#db2777", isTanya: false },
+      { code: "RAM",   color: "#ea580c", isTanya: false }
+    ];
+
+    let snake = [{ x: 4, y: 4 }];
     let dir = { x: 1, y: 0 };
-    let nextDir = { x: 1, y: 0 };
-    let food = { x: 15, y: 10, book: books[0] };
+    let dirQueue = [];
+    let food = { x: 8, y: 4, book: books[0] };
     let booksEaten = 0;
-    let gameTimer = null;
+    let running = false;
+    let lastTime = 0;
+    let accumulator = 0;
+    const stepMs = 125;
 
     function spawnFood() {
       let fx, fy;
       do {
-        fx = Math.floor(Math.random() * tileCount);
-        fy = Math.floor(Math.random() * tileCount);
+        fx = Math.floor(Math.random() * cols);
+        fy = Math.floor(Math.random() * rows);
       } while (snake.some((s) => s.x === fx && s.y === fy));
-      food = { x: fx, y: fy, book: books[Math.floor(Math.random() * books.length)] };
+      const book = Math.random() < 0.45 ? books[0] : books[Math.floor(Math.random() * books.length)];
+      food = { x: fx, y: fy, book };
     }
 
-    function drawGame() {
-      ctx.fillStyle = "#090b12";
+    function drawSnake() {
+      ctx.fillStyle = "#07090f";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-      // Draw book food
-      ctx.fillStyle = food.book.color;
-      ctx.fillRect(food.x * gridSize + 1, food.y * gridSize + 1, gridSize - 2, gridSize - 2);
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "bold 9px sans-serif";
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(food.book.label, food.x * gridSize + gridSize / 2, food.y * gridSize + gridSize / 2);
-
-      // Draw snake made of Chitas books
-      snake.forEach((seg, idx) => {
-        const book = books[idx % books.length];
-        ctx.fillStyle = idx === 0 ? "#fde047" : book.color;
-        ctx.fillRect(seg.x * gridSize + 1, seg.y * gridSize + 1, gridSize - 2, gridSize - 2);
-        ctx.fillStyle = "#090b12";
+      // Food
+      const fx = food.x * cellSize;
+      const fy = food.y * cellSize;
+      if (food.book.isTanya && tanyaImg.complete) {
+        ctx.drawImage(tanyaImg, fx + 1, fy + 1, cellSize - 2, cellSize - 2);
+      } else {
+        ctx.fillStyle = food.book.color;
+        ctx.fillRect(fx + 2, fy + 2, cellSize - 4, cellSize - 4);
+        ctx.fillStyle = "#fff";
         ctx.font = "bold 9px sans-serif";
         ctx.textAlign = "center";
         ctx.textBaseline = "middle";
-        ctx.fillText(idx === 0 ? "★" : book.label, seg.x * gridSize + gridSize / 2, seg.y * gridSize + gridSize / 2);
+        ctx.fillText(food.book.code, fx + cellSize / 2, fy + cellSize / 2);
+      }
+
+      // Snake segments
+      snake.forEach((seg, i) => {
+        const x = seg.x * cellSize;
+        const y = seg.y * cellSize;
+        if (i === 0) {
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(x + 1, y + 1, cellSize - 2, cellSize - 2);
+          ctx.fillStyle = "#090b12";
+          ctx.font = "bold 10px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText("★", x + cellSize / 2, y + cellSize / 2);
+        } else if (i % 2 === 1 && tanyaImg.complete) {
+          ctx.drawImage(tanyaImg, x + 2, y + 2, cellSize - 4, cellSize - 4);
+        } else {
+          const b = books[i % books.length];
+          ctx.fillStyle = b.color;
+          ctx.fillRect(x + 2, y + 2, cellSize - 4, cellSize - 4);
+          ctx.fillStyle = "#fff";
+          ctx.font = "bold 9px sans-serif";
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(b.code, x + cellSize / 2, y + cellSize / 2);
+        }
       });
     }
 
-    function stepGame() {
-      dir = nextDir;
-      const head = { x: snake[0].x + dir.x, y: snake[0].y + dir.y };
-
-      // Wrap around walls for smoother play
-      if (head.x < 0) head.x = tileCount - 1;
-      if (head.x >= tileCount) head.x = 0;
-      if (head.y < 0) head.y = tileCount - 1;
-      if (head.y >= tileCount) head.y = 0;
-
-      // Self collision check
+    function stepSnake() {
+      if (dirQueue.length > 0) {
+        const next = dirQueue.shift();
+        if (next.x !== -dir.x || next.y !== -dir.y) dir = next;
+      }
+      const head = {
+        x: (snake[0].x + dir.x + cols) % cols,
+        y: (snake[0].y + dir.y + rows) % rows
+      };
       if (snake.some((s) => s.x === head.x && s.y === head.y)) {
-        clearInterval(gameTimer);
-        gameTimer = null;
-        alert(`Game over! You collected ${booksEaten} books and reached length ${snake.length}.`);
+        running = false;
+        alert(`Game over! Books: ${booksEaten}, Length: ${snake.length}`);
         return;
       }
-
       snake.unshift(head);
-
       if (head.x === food.x && head.y === food.y) {
         booksEaten++;
         spawnFood();
       } else {
         snake.pop();
       }
-
       document.getElementById("snakeScore").textContent = `Length: ${snake.length} | Books: ${booksEaten}`;
-      drawGame();
     }
 
-    function startGame() {
-      snake = [{ x: 10, y: 10 }];
+    function gameLoop(ts) {
+      if (!running) return;
+      if (!lastTime) lastTime = ts;
+      accumulator += ts - lastTime;
+      lastTime = ts;
+      while (accumulator >= stepMs) {
+        stepSnake();
+        accumulator -= stepMs;
+        if (!running) break;
+      }
+      drawSnake();
+      requestAnimationFrame(gameLoop);
+    }
+
+    function startSnake() {
+      resizeSnakeCanvas();
+      snake = [{ x: Math.floor(cols / 2), y: Math.floor(rows / 2) }];
       dir = { x: 1, y: 0 };
-      nextDir = { x: 1, y: 0 };
+      dirQueue = [];
       booksEaten = 0;
       spawnFood();
-      document.getElementById("snakeScore").textContent = `Length: 1 | Books: 0`;
-      if (gameTimer) clearInterval(gameTimer);
-      drawGame();
-      gameTimer = setInterval(stepGame, 130);
+      document.getElementById("snakeScore").textContent = "Length: 1 | Books: 0";
+      running = true;
+      lastTime = 0;
+      accumulator = 0;
+      drawSnake();
+      requestAnimationFrame(gameLoop);
     }
 
-    document.getElementById("startSnakeBtn").addEventListener("click", startGame);
-
-    function setDirection(name) {
-      if (name === "up" && dir.y === 0) nextDir = { x: 0, y: -1 };
-      if (name === "down" && dir.y === 0) nextDir = { x: 0, y: 1 };
-      if (name === "left" && dir.x === 0) nextDir = { x: -1, y: 0 };
-      if (name === "right" && dir.x === 0) nextDir = { x: 1, y: 0 };
+    function queueDir(name) {
+      const map = {
+        up: { x: 0, y: -1 },
+        down: { x: 0, y: 1 },
+        left: { x: -1, y: 0 },
+        right: { x: 1, y: 0 }
+      };
+      const candidate = map[name];
+      if (!candidate) return;
+      const last = dirQueue.length ? dirQueue[dirQueue.length - 1] : dir;
+      if (candidate.x !== -last.x || candidate.y !== -last.y) {
+        if (dirQueue.length < 2) dirQueue.push(candidate);
+      }
     }
+
+    document.getElementById("startSnakeBtn").addEventListener("click", startSnake);
+    document.getElementById("fullscreenSnakeBtn").addEventListener("click", async () => {
+      const wrap = document.getElementById("gameWrap");
+      if (document.fullscreenElement) {
+        await document.exitFullscreen();
+      } else if (wrap.requestFullscreen) {
+        await wrap.requestFullscreen();
+      }
+      resizeSnakeCanvas();
+      drawSnake();
+    });
 
     document.querySelectorAll(".dpad button").forEach((btn) => {
-      btn.addEventListener("click", () => setDirection(btn.getAttribute("data-dir")));
+      btn.addEventListener("click", () => queueDir(btn.getAttribute("data-dir")));
     });
 
     window.addEventListener("keydown", (e) => {
-      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") setDirection("up");
-      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") setDirection("down");
-      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") setDirection("left");
-      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") setDirection("right");
+      if (e.key === "ArrowUp" || e.key === "w" || e.key === "W") { e.preventDefault(); queueDir("up"); }
+      if (e.key === "ArrowDown" || e.key === "s" || e.key === "S") { e.preventDefault(); queueDir("down"); }
+      if (e.key === "ArrowLeft" || e.key === "a" || e.key === "A") { e.preventDefault(); queueDir("left"); }
+      if (e.key === "ArrowRight" || e.key === "d" || e.key === "D") { e.preventDefault(); queueDir("right"); }
     });
 
-    drawGame();
+    window.addEventListener("resize", () => {
+      resizeSnakeCanvas();
+      drawSnake();
+    });
+
+    tanyaImg.onload = drawSnake;
+    drawSnake();
   </script>
 </body>
 </html>
