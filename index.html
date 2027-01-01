@@ -48,7 +48,7 @@
 
     .container {
       width: 100%;
-      max-width: 760px;
+      max-width: 780px;
       background: var(--card-bg);
       backdrop-filter: blur(14px);
       border: 1px solid var(--border);
@@ -119,6 +119,85 @@
       color: #ffe66d;
     }
 
+    .donate-box {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    .wallet-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .wallet-balance {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #72efdd;
+    }
+
+    .btn {
+      cursor: pointer;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.1);
+      transition: transform 0.12s ease, background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+      border-color: #ffe66d;
+      background: rgba(255, 255, 255, 0.18);
+    }
+
+    .btn-primary {
+      color: #0b1020;
+      border-color: transparent;
+      background: linear-gradient(90deg, #ffe66d, #ff9f1c);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .custom-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .custom-row input {
+      flex: 1 1 180px;
+      min-width: 140px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: rgba(10, 12, 26, 0.75);
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+
+    .donate-status {
+      margin-top: 12px;
+      font-size: 0.92rem;
+      color: #ffe66d;
+      min-height: 1.2em;
+    }
+
     .links-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
@@ -170,7 +249,7 @@
   <main class="container">
     <div class="top-bar">
       <div class="badge">You have 7,000 points!</div>
-      <div class="pizza-fund">raised 770k dollars for pizza all for me</div>
+      <div class="pizza-fund" id="pizzaFund">raised 770k dollars for pizza all for me</div>
       <div class="tag">Better than Shenur Serota's website</div>
     </div>
 
@@ -178,6 +257,37 @@
     <p class="banter">
       <strong>Haha Shenur Serota!</strong> Still keeping up with daily Chitas and Rambam—now with extra moving rainbow energy.
     </p>
+
+    <section class="donate-box" aria-label="Infinite money pizza donation">
+      <div class="wallet-row">
+        <div class="wallet-balance" id="walletBalance">Balance: ∞ (Infinite Money ON)</div>
+        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+          <button type="button" class="btn" id="toggleInfiniteBtn">Toggle Infinite Money</button>
+          <button type="button" class="btn" id="resetFundBtn">Reset Total</button>
+        </div>
+      </div>
+
+      <div class="preset-row">
+        <button type="button" class="btn" data-donate="18">Donate $18</button>
+        <button type="button" class="btn" data-donate="100">Donate $100</button>
+        <button type="button" class="btn" data-donate="5000">Donate $5,000</button>
+        <button type="button" class="btn" data-donate="770000">Donate $770,000</button>
+      </div>
+
+      <form class="custom-row" id="customDonateForm">
+        <input
+          type="number"
+          id="customAmountInput"
+          min="0.01"
+          step="any"
+          placeholder="Custom amount (e.g. 250)"
+          aria-label="Custom donation amount"
+        />
+        <button type="submit" class="btn btn-primary">Donate Custom</button>
+      </form>
+
+      <div class="donate-status" id="donateStatus"></div>
+    </section>
 
     <section class="links-grid" aria-label="Daily study links">
       <a class="study-card" href="https://www.chabad.org/dailystudy/default.asp?tdate=today" target="_blank" rel="noopener noreferrer">
@@ -198,8 +308,91 @@
 
     <div class="footer-note">
       <span>Repo: chitasclubpro/chitas-club-2</span>
-      <span>Hosted via GitHub Pages</span>
+      <span>Hosted via GitHub Pages (simulated arcade balance)</span>
     </div>
   </main>
+
+  <script>
+    (function () {
+      const BASE_FUND = 770000;
+      const STORAGE_KEY = "chitas_club_2_extra_donations";
+
+      let infiniteMoney = true;
+      let finiteBalance = 10000;
+      let extraDonated = Number(localStorage.getItem(STORAGE_KEY) || 0);
+      if (!Number.isFinite(extraDonated) || extraDonated < 0) extraDonated = 0;
+
+      const walletBalanceEl = document.getElementById("walletBalance");
+      const pizzaFundEl = document.getElementById("pizzaFund");
+      const statusEl = document.getElementById("donateStatus");
+      const toggleBtn = document.getElementById("toggleInfiniteBtn");
+      const resetBtn = document.getElementById("resetFundBtn");
+      const customForm = document.getElementById("customDonateForm");
+      const customInput = document.getElementById("customAmountInput");
+
+      function formatCompact(num) {
+        if (num >= 1e9) return (num / 1e9).toFixed(2).replace(/\.00$/, "") + "B";
+        if (num >= 1e6) return (num / 1e6).toFixed(2).replace(/\.00$/, "") + "M";
+        if (num >= 1e3) return Math.round(num / 1e3) + "k";
+        return num.toLocaleString();
+      }
+
+      function render() {
+        const totalFund = BASE_FUND + extraDonated;
+        walletBalanceEl.textContent = infiniteMoney
+          ? "Balance: ∞ (Infinite Money ON)"
+          : "Balance: $" + finiteBalance.toLocaleString(undefined, { maximumFractionDigits: 2 });
+
+        pizzaFundEl.textContent =
+          "raised " + formatCompact(totalFund) + " dollars for pizza all for me";
+      }
+
+      function donate(amount) {
+        if (!Number.isFinite(amount) || amount <= 0) {
+          statusEl.textContent = "Enter a valid number greater than 0.";
+          return;
+        }
+        if (!infiniteMoney && amount > finiteBalance) {
+          statusEl.textContent = "Not enough balance. Turn Infinite Money back on or pick a smaller amount.";
+          return;
+        }
+        if (!infiniteMoney) {
+          finiteBalance -= amount;
+        }
+        extraDonated += amount;
+        localStorage.setItem(STORAGE_KEY, String(extraDonated));
+        statusEl.textContent = "Donated $" + amount.toLocaleString() + " toward the pizza fund!";
+        render();
+      }
+
+      document.querySelectorAll("[data-donate]").forEach((btn) => {
+        btn.addEventListener("click", () => donate(Number(btn.dataset.donate)));
+      });
+
+      customForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        donate(Number(customInput.value));
+        customInput.value = "";
+      });
+
+      toggleBtn.addEventListener("click", () => {
+        infiniteMoney = !infiniteMoney;
+        statusEl.textContent = infiniteMoney
+          ? "Infinite Money enabled."
+          : "Switched to finite test balance ($10,000).";
+        render();
+      });
+
+      resetBtn.addEventListener("click", () => {
+        extraDonated = 0;
+        finiteBalance = 10000;
+        localStorage.removeItem(STORAGE_KEY);
+        statusEl.textContent = "Reset back to 770k.";
+        render();
+      });
+
+      render();
+    })();
+  </script>
 </body>
 </html>
