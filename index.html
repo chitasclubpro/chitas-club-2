@@ -3,157 +3,203 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dovid litvak2 — Chitas & Rambam</title>
+  <title>Chitas Club 2 — 7,000 Points Edition</title>
   <style>
+    :root {
+      --bg-dark: #0f1021;
+      --card-bg: rgba(17, 19, 38, 0.86);
+      --text: #f8fafc;
+      --muted: #cbd5e1;
+      --border: rgba(255, 255, 255, 0.16);
+    }
+
     * {
       box-sizing: border-box;
-    }
-
-    @keyframes movingRainbow {
-      0% { background-position: 0% 50%; }
-      100% { background-position: 200% 50%; }
-    }
-
-    @keyframes rainbowGlow {
-      0%   { box-shadow: 0 0 14px #ec4899, 0 0 28px #3b82f6; }
-      33%  { box-shadow: 0 0 14px #ef4444, 0 0 28px #f97316; }
-      66%  { box-shadow: 0 0 14px #eab308, 0 0 28px #22c55e; }
-      100% { box-shadow: 0 0 14px #ec4899, 0 0 28px #3b82f6; }
     }
 
     body {
       margin: 0;
       min-height: 100vh;
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--text);
       background: linear-gradient(
-        90deg,
-        #ec4899,
-        #3b82f6,
-        #ef4444,
-        #f97316,
-        #eab308,
-        #22c55e,
-        #ec4899
+        125deg,
+        #ff3b6b,
+        #ff9f1c,
+        #ffe66d,
+        #2ec4b6,
+        #3a86ff,
+        #8338ec,
+        #ff3b6b
       );
-      background-size: 200% 100%;
-      animation: movingRainbow 5s linear infinite;
-      color: #ffffff;
-      display: grid;
-      place-items: center;
+      background-size: 400% 400%;
+      animation: rainbowFlow 14s ease infinite;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       padding: 24px;
     }
 
-    .hero {
-      width: 100%;
-      max-width: 720px;
-      padding: 36px 28px;
-      border-radius: 24px;
-      background: rgba(15, 18, 25, 0.88);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      text-align: center;
-      animation: rainbowGlow 4s linear infinite;
+    @keyframes rainbowFlow {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
     }
 
-    .user-tag {
-      display: inline-block;
-      padding: 6px 14px;
+    .container {
+      width: 100%;
+      max-width: 760px;
+      background: var(--card-bg);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    }
+
+    .top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
       border-radius: 999px;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: #0b1020;
+      background: linear-gradient(90deg, #ffe66d, #ff9f1c, #ff3b6b);
+      box-shadow: 0 8px 24px rgba(255, 159, 28, 0.35);
+    }
+
+    .pizza-fund {
+      display: inline-flex;
+      align-items: center;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
       font-weight: 700;
-      background: rgba(255, 255, 255, 0.14);
-      margin-bottom: 14px;
+      color: #ffe66d;
+      background: rgba(255, 59, 107, 0.2);
+      border: 1px solid rgba(255, 230, 109, 0.45);
+    }
+
+    .tag {
+      font-size: 0.85rem;
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
     }
 
     h1 {
       margin: 0 0 10px;
-      font-size: clamp(2.2rem, 6vw, 4rem);
-      line-height: 1.08;
-      background: linear-gradient(
-        90deg,
-        #ec4899,
-        #3b82f6,
-        #ef4444,
-        #f97316,
-        #eab308,
-        #22c55e,
-        #ec4899
-      );
-      background-size: 200% 100%;
+      font-size: clamp(2rem, 5vw, 3rem);
+      line-height: 1.1;
+      background: linear-gradient(90deg, #ffffff, #ffe66d, #72efdd, #c77dff);
       -webkit-background-clip: text;
       background-clip: text;
       color: transparent;
-      animation: movingRainbow 4s linear infinite;
     }
 
-    .subtitle {
-      margin: 0 0 18px;
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: #f8fafc;
+    .banter {
+      margin: 0 0 24px;
+      font-size: 1.1rem;
+      color: #e2e8f0;
     }
 
-    .points-badge {
-      display: inline-block;
-      padding: 12px 24px;
-      margin: 0 auto 24px;
+    .banter strong {
+      color: #ffe66d;
+    }
+
+    .links-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .study-card {
+      display: block;
+      text-decoration: none;
+      color: var(--text);
+      padding: 18px;
       border-radius: 16px;
-      font-size: 1.5rem;
-      font-weight: 800;
-      color: #ffffff;
-      background: linear-gradient(
-        90deg,
-        #ec4899,
-        #3b82f6,
-        #ef4444,
-        #f97316,
-        #eab308,
-        #22c55e,
-        #ec4899
-      );
-      background-size: 200% 100%;
-      animation: movingRainbow 3s linear infinite, rainbowGlow 3s linear infinite;
-      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      transition: transform 0.18s ease, border-color 0.18s ease, background 0.18s ease;
     }
 
-    p {
-      margin: 0 auto 24px;
-      max-width: 520px;
+    .study-card:hover {
+      transform: translateY(-3px);
+      border-color: #ffe66d;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .study-card .title {
+      font-weight: 700;
       font-size: 1.05rem;
-      line-height: 1.5;
-      color: rgba(255, 255, 255, 0.92);
+      margin-bottom: 6px;
     }
 
-    .links {
+    .study-card .desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .footer-note {
       display: flex;
       flex-wrap: wrap;
-      justify-content: center;
-      gap: 12px;
-    }
-
-    .links a {
-      text-decoration: none;
-      color: #ffffff;
-      font-weight: 700;
-      padding: 12px 18px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.12);
-      border: 1px solid rgba(255, 255, 255, 0.28);
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
     }
   </style>
 </head>
 <body>
-  <main class="hero" data-user="dovid litvak2">
-    <div class="user-tag">dovid litvak2</div>
-    <h1>Haha Shenur Serota!</h1>
-    <div class="subtitle">Better than Shenur Serota's website</div>
-    <div class="points-badge">You have 7,000 points!</div>
-    <p>Custom looping rainbow theme for daily Chitas and Rambam study.</p>
-    <div class="links">
-      <a href="https://www.chabad.org/dailystudy/torahreading.asp" target="_blank" rel="noopener noreferrer">Chumash</a>
-      <a href="https://www.chabad.org/dailystudy/tehillim.asp" target="_blank" rel="noopener noreferrer">Tehillim</a>
-      <a href="https://www.chabad.org/dailystudy/tanya.asp" target="_blank" rel="noopener noreferrer">Tanya</a>
-      <a href="https://www.chabad.org/dailystudy/rambam.asp" target="_blank" rel="noopener noreferrer">Rambam</a>
+  <main class="container">
+    <div class="top-bar">
+      <div class="badge">You have 7,000 points!</div>
+      <div class="pizza-fund">raised 770k dollars for pizza all for me</div>
+      <div class="tag">Better than Shenur Serota's website</div>
+    </div>
+
+    <h1>Chitas &amp; Rambam Daily Hub</h1>
+    <p class="banter">
+      <strong>Haha Shenur Serota!</strong> Still keeping up with daily Chitas and Rambam—now with extra moving rainbow energy.
+    </p>
+
+    <section class="links-grid" aria-label="Daily study links">
+      <a class="study-card" href="https://www.chabad.org/dailystudy/default.asp?tdate=today" target="_blank" rel="noopener noreferrer">
+        <div class="title">Chitas (Chumash, Tehillim, Tanya)</div>
+        <div class="desc">Open today's daily Chitas portions on Chabad.org.</div>
+      </a>
+
+      <a class="study-card" href="https://www.chabad.org/dailystudy/rambam.asp" target="_blank" rel="noopener noreferrer">
+        <div class="title">Daily Rambam</div>
+        <div class="desc">Jump straight into the 3-chapter or 1-chapter Rambam track.</div>
+      </a>
+
+      <a class="study-card" href="https://www.chabad.org/library/article_cdo/aid/3945172/jewish/Daily-Study.htm" target="_blank" rel="noopener noreferrer">
+        <div class="title">Study Overview</div>
+        <div class="desc">Browse schedules, audio options, and study guides.</div>
+      </a>
+    </section>
+
+    <div class="footer-note">
+      <span>Repo: chitasclubpro/chitas-club-2</span>
+      <span>Hosted via GitHub Pages</span>
     </div>
   </main>
 </body>
 </html>
-<div class="pizza-fund">raised 700k dollars for pizza only for me</div>
