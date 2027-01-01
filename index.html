@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>dovid litvak2 — Rainbow Front Page</title>
+  <title>dovid litvak2 — Chitas & Rambam</title>
   <style>
     * {
       box-sizing: border-box;
@@ -48,7 +48,7 @@
       max-width: 720px;
       padding: 36px 28px;
       border-radius: 24px;
-      background: rgba(15, 18, 25, 0.86);
+      background: rgba(15, 18, 25, 0.88);
       border: 2px solid rgba(255, 255, 255, 0.35);
       text-align: center;
       animation: rainbowGlow 4s linear infinite;
@@ -60,11 +60,11 @@
       border-radius: 999px;
       font-weight: 700;
       background: rgba(255, 255, 255, 0.14);
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     h1 {
-      margin: 0 0 12px;
+      margin: 0 0 10px;
       font-size: clamp(2.2rem, 6vw, 4rem);
       line-height: 1.08;
       background: linear-gradient(
@@ -82,6 +82,36 @@
       background-clip: text;
       color: transparent;
       animation: movingRainbow 4s linear infinite;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .points-badge {
+      display: inline-block;
+      padding: 12px 24px;
+      margin: 0 auto 24px;
+      border-radius: 16px;
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: #ffffff;
+      background: linear-gradient(
+        90deg,
+        #ec4899,
+        #3b82f6,
+        #ef4444,
+        #f97316,
+        #eab308,
+        #22c55e,
+        #ec4899
+      );
+      background-size: 200% 100%;
+      animation: movingRainbow 3s linear infinite, rainbowGlow 3s linear infinite;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
     }
 
     p {
@@ -113,7 +143,9 @@
 <body>
   <main class="hero" data-user="dovid litvak2">
     <div class="user-tag">dovid litvak2</div>
-    <h1>Rainbow Club Front Page</h1>
+    <h1>Haha Shenur Serota!</h1>
+    <div class="subtitle">Better than Shenur Serota's website</div>
+    <div class="points-badge">You have 7,000 points!</div>
     <p>Custom looping rainbow theme for daily Chitas and Rambam study.</p>
     <div class="links">
       <a href="https://www.chabad.org/dailystudy/torahreading.asp" target="_blank" rel="noopener noreferrer">Chumash</a>
@@ -124,4 +156,3 @@
   </main>
 </body>
 </html>
-Putting It on GitHub Pages
