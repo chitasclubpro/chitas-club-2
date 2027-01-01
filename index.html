@@ -350,7 +350,7 @@
       </div>
 
       <div class="nav-tabs">
-        <button type="button" class="tab-btn active" data-tab="checklistTab">Daily Chitas (8.7 pts)</button>
+        <button type="button" class="tab-btn active" data-tab="checklistTab">Daily Chitas (7 pts)</button>
         <button type="button" class="tab-btn" data-tab="donateTab">Bank &amp; Donate</button>
         <button type="button" class="tab-btn" data-tab="gameTab">5 Games Arcade</button>
         <button type="button" class="tab-btn" data-tab="colorsTab">20 Colors</button>
@@ -360,14 +360,14 @@
       <!-- TAB 1: DAILY CHITAS -->
       <div id="checklistTab" class="panel">
         <h2>Did you do Chitas today?</h2>
-        <p>Each item = <strong>8.7 points</strong>. Say <strong>yes</strong> to <em>"Is it better than Schnayer Serota's website?"</em></p>
+        <p>Each item = <strong>7 points</strong> (one more point than Schnauzers).</p>
         <div class="checklist-grid">
           <label class="check-item"><input type="checkbox" value="Chumash" /> Chumash</label>
           <label class="check-item"><input type="checkbox" value="Tehillim" /> Tehillim</label>
           <label class="check-item"><input type="checkbox" value="Tanya" /> Tanya</label>
           <label class="check-item"><input type="checkbox" value="Rambam" /> Rambam</label>
         </div>
-        <button id="claimChitasBtn" type="button" class="active">Mark Off &amp; Claim 8.7 pts each</button>
+        <button id="claimChitasBtn" type="button" class="active">Mark Off &amp; Claim 7 pts each</button>
         <div id="chitasMsg" class="msg"></div>
 
         <div class="links-row">
@@ -434,12 +434,12 @@
   </main>
 
   <script>
-    const USED_CODES_KEY = "chitas_used_passcodes_v3";
-    const ACTIVE_USER_KEY = "chitas_active_user_v3";
-    const POINTS_KEY = "chitas_points_v3";
-    const BANK_KEY = "chitas_bank_v3";
-    const BANK_USED_KEY = "chitas_bank_picked_v3";
-    const DONATED_KEY = "chitas_donated_v3";
+    const USED_CODES_KEY = "chitas_used_passcodes_v4";
+    const ACTIVE_USER_KEY = "chitas_active_user_v4";
+    const POINTS_KEY = "chitas_points_v4";
+    const BANK_KEY = "chitas_bank_v4";
+    const BANK_USED_KEY = "chitas_bank_picked_v4";
+    const DONATED_KEY = "chitas_donated_v4";
 
     function getUsedCodes() { return JSON.parse(localStorage.getItem(USED_CODES_KEY) || "{}"); }
     function saveUsedCodes(obj) { localStorage.setItem(USED_CODES_KEY, JSON.stringify(obj)); }
@@ -465,9 +465,7 @@
         ? "Bank: $0 — still better than Schneir Serota's website (Click to open)"
         : `Bank: $${val.toLocaleString()} — still better than Schneir Serota's website (Click to open)`;
     }
-    function hasPickedBank() {
-      return localStorage.getItem(BANK_USED_KEY) === "1";
-    }
+    function hasPickedBank() { return localStorage.getItem(BANK_USED_KEY) === "1"; }
     function getDonated() {
       const n = parseInt(localStorage.getItem(DONATED_KEY), 10);
       return Number.isNaN(n) ? 0 : n;
@@ -489,7 +487,9 @@
       });
       if (tabId === "gameTab") {
         resizeCanvas();
-        drawCurrentGame();
+        startGameLoop();
+      } else {
+        stopGameLoop();
       }
     }
 
@@ -533,6 +533,7 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      stopGameLoop();
       localStorage.removeItem(ACTIVE_USER_KEY);
       appView.classList.add("hidden");
       loginView.classList.remove("hidden");
@@ -547,16 +548,13 @@
       document.getElementById("donateInput").focus();
     });
 
-    // Gate for colors & checklist
+    // Gate for colors
     function askBetterThanSchnayer() {
       const ans = prompt('Is it better than Schnayer Serota\'s website? Type "yes" or "no".');
-      if (!ans || ans.trim().toLowerCase() !== "yes") {
-        return false;
-      }
-      return true;
+      return !!(ans && ans.trim().toLowerCase() === "yes");
     }
 
-    // Checklist (+8.7 pts)
+    // Checklist (7 points each + "Are you Schnauseroda?" gate)
     document.getElementById("claimChitasBtn").addEventListener("click", () => {
       const checked = Array.from(document.querySelectorAll("#checklistTab input[type='checkbox']:checked"));
       const msg = document.getElementById("chitasMsg");
@@ -565,17 +563,18 @@
         msg.textContent = "Check at least one book first.";
         return;
       }
-      if (!askBetterThanSchnayer()) {
+      const answer = prompt("Are you Schnauseroda? Type yes or no.");
+      if (answer && answer.trim().toLowerCase() === "yes") {
         msg.className = "msg error";
-        msg.textContent = "U R A Y A T Z M A C H";
+        msg.textContent = "you are a yatzmach";
         return;
       }
-      const added = Math.round(checked.length * 8.7 * 10) / 10;
+      const added = checked.length * 7;
       setPoints(getPoints() + added);
       const names = checked.map((c) => c.value).join(", ");
       checked.forEach((c) => (c.checked = false));
       msg.className = "msg ok";
-      msg.textContent = `Added +${added} points for ${names}!`;
+      msg.textContent = `Added +${added} points (7 per book, one more point than Schnauzers) for ${names}!`;
     });
 
     // One-chance bank 1-50 (#30 = $770,000)
@@ -621,15 +620,11 @@
         donateMsg.textContent = "U R A Y A T Z M A C H";
         return;
       }
-      donateMsg.className = "msg ok";
-      donateMsg.textContent = "U R A P U R K O N I E";
-
       const bank = getBank();
-      if (bank >= amt) {
-        setBank(bank - amt);
-      }
+      if (bank >= amt) setBank(bank - amt);
       const totalDonated = getDonated() + amt;
       setDonated(totalDonated);
+      donateMsg.className = "msg ok";
       donateMsg.textContent = `U R A P U R K O N I E — Donated $${amt.toLocaleString()}!`;
     });
 
@@ -679,7 +674,7 @@
       colorGrid.appendChild(btn);
     });
 
-    // Better book art for Tanya, Rambam, and Chumash
+    // Book art for Tanya, Rambam, Chumash, Tehillim
     function makeBookSvg(title, cover, spine, accent) {
       const img = new Image();
       img.src = "data:image/svg+xml;utf8," + encodeURIComponent(`
@@ -702,14 +697,15 @@
       tehillim: makeBookSvg("TEH", "#a21caf", "#3b0764", "#f0abfc")
     };
 
-    // 5 Games Arcade
+    // 5 Games Arcade (interval-based so it never freezes)
     const canvas = document.getElementById("gameCanvas");
     const ctx = canvas.getContext("2d");
     const memoryBoard = document.getElementById("memoryBoard");
     const scoreLabel = document.getElementById("gameScoreLabel");
     let currentGame = "snake";
-    let animId = null;
-    let keys = {};
+    let gameInterval = null;
+    const keys = {};
+    const bookKeys = ["tanya", "rambam", "chumash", "tehillim"];
 
     function resizeCanvas() {
       if (currentGame === "memory") return;
@@ -722,36 +718,18 @@
 
     // 1. Tanya Snake
     const cell = 34;
-    let snake = [{ x: 4, y: 4 }], snakeDir = { x: 1, y: 0 }, snakeQueue = [], snakeFood = { x: 8, y: 4, key: "tanya" }, snakeBooks = 0, snakeAcc = 0, lastTs = 0;
-    const bookKeys = ["tanya", "rambam", "chumash", "tehillim"];
+    let snake = [{ x: 3, y: 3 }], snakeDir = { x: 1, y: 0 }, snakeQueue = [], snakeFood = { x: 8, y: 3, key: "tanya" }, snakeBooks = 0;
 
     function spawnSnakeFood() {
       const cols = Math.max(10, Math.floor(canvas.width / cell));
       const rows = Math.max(8, Math.floor(canvas.height / cell));
-      let x, y;
+      let x, y, tries = 0;
       do {
         x = Math.floor(Math.random() * cols);
         y = Math.floor(Math.random() * rows);
-      } while (snake.some((s) => s.x === x && s.y === y));
+        tries++;
+      } while (tries < 200 && snake.some((s) => s.x === x && s.y === y));
       snakeFood = { x, y, key: bookKeys[Math.floor(Math.random() * bookKeys.length)] };
-    }
-
-    function drawSnake() {
-      ctx.fillStyle = "#06080f";
-      ctx.fillRect(0, 0, canvas.width, canvas.height);
-      const img = art[snakeFood.key];
-      if (img && img.complete) ctx.drawImage(img, snakeFood.x * cell + 2, snakeFood.y * cell + 2, cell - 4, cell - 4);
-      snake.forEach((seg, i) => {
-        const k = i === 0 ? "tanya" : bookKeys[i % bookKeys.length];
-        const sImg = art[k];
-        if (i === 0) {
-          ctx.fillStyle = "#fde047";
-          ctx.fillRect(seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
-        } else if (sImg && sImg.complete) {
-          ctx.drawImage(sImg, seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
-        }
-      });
-      scoreLabel.textContent = `Tanya Snake — Length: ${snake.length} | Books: ${snakeBooks}`;
     }
 
     function stepSnake() {
@@ -761,19 +739,50 @@
       }
       const cols = Math.max(10, Math.floor(canvas.width / cell));
       const rows = Math.max(8, Math.floor(canvas.height / cell));
-      const head = { x: (snake[0].x + snakeDir.x + cols) % cols, y: (snake[0].y + snakeDir.y + rows) % rows };
+      const head = {
+        x: (snake[0].x + snakeDir.x + cols) % cols,
+        y: (snake[0].y + snakeDir.y + rows) % rows
+      };
       if (snake.some((s) => s.x === head.x && s.y === head.y)) {
         snake = [{ x: 3, y: 3 }];
+        snakeDir = { x: 1, y: 0 };
+        snakeQueue = [];
         snakeBooks = 0;
-      } else {
-        snake.unshift(head);
-        if (head.x === snakeFood.x && head.y === snakeFood.y) {
-          snakeBooks++;
-          spawnSnakeFood();
-        } else {
-          snake.pop();
-        }
+        return;
       }
+      snake.unshift(head);
+      if (head.x === snakeFood.x && head.y === snakeFood.y) {
+        snakeBooks++;
+        spawnSnakeFood();
+      } else {
+        snake.pop();
+      }
+    }
+
+    function drawSnake() {
+      ctx.fillStyle = "#06080f";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      const img = art[snakeFood.key];
+      if (img && img.complete && img.naturalWidth > 0) {
+        ctx.drawImage(img, snakeFood.x * cell + 2, snakeFood.y * cell + 2, cell - 4, cell - 4);
+      } else {
+        ctx.fillStyle = "#38bdf8";
+        ctx.fillRect(snakeFood.x * cell + 4, snakeFood.y * cell + 4, cell - 8, cell - 8);
+      }
+      snake.forEach((seg, i) => {
+        const k = i === 0 ? "tanya" : bookKeys[i % bookKeys.length];
+        const sImg = art[k];
+        if (i === 0) {
+          ctx.fillStyle = "#fde047";
+          ctx.fillRect(seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
+        } else if (sImg && sImg.complete && sImg.naturalWidth > 0) {
+          ctx.drawImage(sImg, seg.x * cell + 2, seg.y * cell + 2, cell - 4, cell - 4);
+        } else {
+          ctx.fillStyle = "#22c55e";
+          ctx.fillRect(seg.x * cell + 4, seg.y * cell + 4, cell - 8, cell - 8);
+        }
+      });
+      scoreLabel.textContent = `Tanya Snake — Length: ${snake.length} | Books: ${snakeBooks}`;
     }
 
     // 2. Chitas Catcher
@@ -782,35 +791,34 @@
       basketX = canvas.width / 2 - 55;
       catcherScore = 0;
       drops = Array.from({ length: 5 }, (_, i) => ({
-        x: 60 + i * 150,
+        x: 60 + i * 140,
         y: -i * 90,
-        speed: 2.6 + Math.random() * 1.6,
+        speed: 3 + (i % 2) * 1.4,
         key: bookKeys[i % bookKeys.length]
       }));
     }
-    function updateCatcher() {
-      if (keys["ArrowLeft"] || keys["a"]) basketX -= 8;
-      if (keys["ArrowRight"] || keys["d"]) basketX += 8;
+    function tickCatcher() {
+      if (keys["ArrowLeft"] || keys["a"] || keys["A"]) basketX -= 9;
+      if (keys["ArrowRight"] || keys["d"] || keys["D"]) basketX += 9;
       basketX = Math.max(0, Math.min(canvas.width - 110, basketX));
       drops.forEach((d) => {
         d.y += d.speed;
         if (d.y > canvas.height - 64 && d.x > basketX - 24 && d.x < basketX + 100) {
-          catcherScore += 10;
+          catcherScore += 7;
           d.y = -36;
-          d.x = 24 + Math.random() * (canvas.width - 60);
+          d.x = 24 + Math.random() * Math.max(40, canvas.width - 70);
           d.key = bookKeys[Math.floor(Math.random() * bookKeys.length)];
         } else if (d.y > canvas.height) {
           d.y = -36;
-          d.x = 24 + Math.random() * (canvas.width - 60);
+          d.x = 24 + Math.random() * Math.max(40, canvas.width - 70);
         }
       });
-    }
-    function drawCatcher() {
       ctx.fillStyle = "#06080f";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       drops.forEach((d) => {
         const img = art[d.key];
-        if (img && img.complete) ctx.drawImage(img, d.x, d.y, 40, 40);
+        if (img && img.complete && img.naturalWidth > 0) ctx.drawImage(img, d.x, d.y, 40, 40);
+        else { ctx.fillStyle = "#f97316"; ctx.fillRect(d.x, d.y, 36, 36); }
       });
       ctx.fillStyle = "#fde047";
       ctx.fillRect(basketX, canvas.height - 34, 110, 22);
@@ -818,26 +826,24 @@
     }
 
     // 3. Rambam Pong
-    let paddleY = 200, aiY = 200, ball = { x: 450, y: 260, vx: 5.5, vy: 4 }, pongScore = 0;
+    let paddleY = 200, aiY = 200, ball = { x: 450, y: 260, vx: 6, vy: 4.5 }, pongScore = 0;
     function resetPong() {
       paddleY = canvas.height / 2 - 55;
       aiY = canvas.height / 2 - 55;
-      ball = { x: canvas.width / 2, y: canvas.height / 2, vx: 5.5, vy: 4 };
+      ball = { x: canvas.width / 2, y: canvas.height / 2, vx: 6, vy: 4.5 };
       pongScore = 0;
     }
-    function updatePong() {
-      if (keys["ArrowUp"] || keys["w"]) paddleY -= 7;
-      if (keys["ArrowDown"] || keys["s"]) paddleY += 7;
+    function tickPong() {
+      if (keys["ArrowUp"] || keys["w"] || keys["W"]) paddleY -= 8;
+      if (keys["ArrowDown"] || keys["s"] || keys["S"]) paddleY += 8;
       paddleY = Math.max(0, Math.min(canvas.height - 110, paddleY));
-      aiY += ((ball.y - 55) - aiY) * 0.07;
+      aiY += ((ball.y - 55) - aiY) * 0.08;
       ball.x += ball.vx;
       ball.y += ball.vy;
       if (ball.y < 14 || ball.y > canvas.height - 14) ball.vy *= -1;
       if (ball.x < 36 && ball.y > paddleY && ball.y < paddleY + 110) { ball.vx = Math.abs(ball.vx); pongScore++; }
       if (ball.x > canvas.width - 36 && ball.y > aiY && ball.y < aiY + 110) ball.vx = -Math.abs(ball.vx);
       if (ball.x < 0 || ball.x > canvas.width) { ball.x = canvas.width / 2; ball.y = canvas.height / 2; }
-    }
-    function drawPong() {
       ctx.fillStyle = "#06080f";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.fillStyle = "#38bdf8";
@@ -854,7 +860,7 @@
     // 4. Chumash Memory
     let flipped = [], matchedCount = 0;
     function initMemory() {
-      const pairs = ["Tanya", "Rambam", "Chumash", "Tehillim", "7,000", "Chitas"];
+      const pairs = ["Tanya", "Rambam", "Chumash", "Tehillim", "7 pts", "Chitas"];
       const deck = [...pairs, ...pairs].sort(() => Math.random() - 0.5);
       memoryBoard.innerHTML = "";
       flipped = [];
@@ -888,22 +894,24 @@
     }
 
     // 5. Rainbow Breaker
-    let brPaddle = 390, brBall = { x: 450, y: 360, vx: 5, vy: -5 }, bricks = [], brScore = 0;
+    let brPaddle = 390, brBall = { x: 450, y: 360, vx: 5.5, vy: -5.5 }, bricks = [], brScore = 0;
     function resetBreaker() {
       brPaddle = canvas.width / 2 - 65;
-      brBall = { x: canvas.width / 2, y: canvas.height - 80, vx: 5, vy: -5 };
+      brBall = { x: canvas.width / 2, y: canvas.height - 80, vx: 5.5, vy: -5.5 };
       brScore = 0;
       bricks = [];
       const colors = ["#ec4899", "#f97316", "#eab308", "#22c55e", "#3b82f6"];
+      const cols = Math.max(5, Math.floor((canvas.width - 60) / 95));
+      const bw = Math.floor((canvas.width - 60 - (cols - 1) * 8) / cols);
       for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 9; c++) {
-          bricks.push({ x: 30 + c * 93, y: 34 + r * 30, w: 84, h: 20, color: colors[r % colors.length], alive: true });
+        for (let c = 0; c < cols; c++) {
+          bricks.push({ x: 30 + c * (bw + 8), y: 34 + r * 30, w: bw, h: 20, color: colors[r % colors.length], alive: true });
         }
       }
     }
-    function updateBreaker() {
-      if (keys["ArrowLeft"] || keys["a"]) brPaddle -= 8;
-      if (keys["ArrowRight"] || keys["d"]) brPaddle += 8;
+    function tickBreaker() {
+      if (keys["ArrowLeft"] || keys["a"] || keys["A"]) brPaddle -= 9;
+      if (keys["ArrowRight"] || keys["d"] || keys["D"]) brPaddle += 9;
       brPaddle = Math.max(0, Math.min(canvas.width - 130, brPaddle));
       brBall.x += brBall.vx;
       brBall.y += brBall.vy;
@@ -915,12 +923,10 @@
         if (brBall.x > b.x && brBall.x < b.x + b.w && brBall.y > b.y && brBall.y < b.y + b.h) {
           b.alive = false;
           brBall.vy *= -1;
-          brScore += 25;
+          brScore += 7;
         }
       });
       if (brBall.y > canvas.height) resetBreaker();
-    }
-    function drawBreaker() {
       ctx.fillStyle = "#06080f";
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       bricks.forEach((b) => { if (b.alive) { ctx.fillStyle = b.color; ctx.fillRect(b.x, b.y, b.w, b.h); } });
@@ -933,48 +939,45 @@
       scoreLabel.textContent = `Rainbow Breaker — Score: ${brScore}`;
     }
 
+    function stopGameLoop() {
+      if (gameInterval) {
+        clearInterval(gameInterval);
+        gameInterval = null;
+      }
+    }
+
     function drawCurrentGame() {
       if (currentGame === "snake") drawSnake();
-      if (currentGame === "catcher") drawCatcher();
-      if (currentGame === "pong") drawPong();
-      if (currentGame === "breaker") drawBreaker();
+      if (currentGame === "catcher") tickCatcher();
+      if (currentGame === "pong") tickPong();
+      if (currentGame === "breaker") tickBreaker();
     }
 
-    function loopGames(ts) {
-      if (currentGame === "memory") return;
-      if (!lastTs) lastTs = ts;
-      const dt = ts - lastTs;
-      lastTs = ts;
-
-      if (currentGame === "snake") {
-        snakeAcc += dt;
-        while (snakeAcc >= 125) { stepSnake(); snakeAcc -= 125; }
-        drawSnake();
-      } else if (currentGame === "catcher") {
-        updateCatcher(); drawCatcher();
-      } else if (currentGame === "pong") {
-        updatePong(); drawPong();
-      } else if (currentGame === "breaker") {
-        updateBreaker(); drawBreaker();
-      }
-      animId = requestAnimationFrame(loopGames);
-    }
-
-    function startCurrentGame() {
-      cancelAnimationFrame(animId);
+    function startGameLoop() {
+      stopGameLoop();
       const isMem = currentGame === "memory";
       canvas.classList.toggle("hidden", isMem);
       memoryBoard.classList.toggle("hidden", !isMem);
       document.getElementById("snakeDpad").classList.toggle("hidden", currentGame !== "snake");
       resizeCanvas();
-      if (currentGame === "snake") { snake = [{ x: 3, y: 3 }]; snakeBooks = 0; spawnSnakeFood(); }
-      if (currentGame === "catcher") resetCatcher();
-      if (currentGame === "pong") resetPong();
-      if (currentGame === "memory") { initMemory(); return; }
-      if (currentGame === "breaker") resetBreaker();
-      lastTs = 0;
-      snakeAcc = 0;
-      animId = requestAnimationFrame(loopGames);
+
+      if (currentGame === "memory") {
+        initMemory();
+        return;
+      }
+      if (currentGame === "snake") {
+        drawSnake();
+        gameInterval = setInterval(() => { stepSnake(); drawSnake(); }, 130);
+      } else if (currentGame === "catcher") {
+        resetCatcher();
+        gameInterval = setInterval(tickCatcher, 24);
+      } else if (currentGame === "pong") {
+        resetPong();
+        gameInterval = setInterval(tickPong, 24);
+      } else if (currentGame === "breaker") {
+        resetBreaker();
+        gameInterval = setInterval(tickBreaker, 24);
+      }
     }
 
     document.querySelectorAll(".g-btn").forEach((btn) => {
@@ -982,15 +985,22 @@
         document.querySelectorAll(".g-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
         currentGame = btn.getAttribute("data-game");
-        startCurrentGame();
+        if (currentGame === "snake") { snake = [{ x: 3, y: 3 }]; snakeDir = { x: 1, y: 0 }; snakeQueue = []; snakeBooks = 0; spawnSnakeFood(); }
+        startGameLoop();
       });
     });
 
-    document.getElementById("restartGameBtn").addEventListener("click", startCurrentGame);
+    document.getElementById("restartGameBtn").addEventListener("click", () => {
+      if (currentGame === "snake") { snake = [{ x: 3, y: 3 }]; snakeDir = { x: 1, y: 0 }; snakeQueue = []; snakeBooks = 0; spawnSnakeFood(); }
+      startGameLoop();
+    });
+
     document.getElementById("fullscreenGameBtn").addEventListener("click", async () => {
       const wrap = document.getElementById("gameWrap");
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else if (wrap.requestFullscreen) await wrap.requestFullscreen();
+      try {
+        if (document.fullscreenElement) await document.exitFullscreen();
+        else if (wrap.requestFullscreen) await wrap.requestFullscreen();
+      } catch (_) {}
       resizeCanvas();
       drawCurrentGame();
     });
@@ -1005,7 +1015,7 @@
 
     window.addEventListener("keydown", (e) => {
       keys[e.key] = true;
-      if (currentGame === "snake") {
+      if (currentGame === "snake" && !document.getElementById("gameTab").classList.contains("hidden")) {
         const map = { ArrowUp: { x: 0, y: -1 }, ArrowDown: { x: 0, y: 1 }, ArrowLeft: { x: -1, y: 0 }, ArrowRight: { x: 1, y: 0 } };
         if (map[e.key]) {
           e.preventDefault();
